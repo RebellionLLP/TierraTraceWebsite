@@ -17,7 +17,7 @@ export function Footer() {
               to="/"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="ft-logo"
-              aria-label="TierraTrace by Namo Labs, home"
+              aria-label="TierraTrace by Rebellion, home"
             >
               <img src={logoLight} alt="TierraTrace" width={360} height={163} loading="lazy" />
               <span>{FOOTER.parent}</span>
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
 
         <p className="ft-legal">
-          © {new Date().getFullYear()} Namo Labs India. All rights reserved.
+          © {new Date().getFullYear()} Rebellion LLP. All rights reserved.
           {' · '}
           <Link to="/credits">Image credits</Link>
         </p>

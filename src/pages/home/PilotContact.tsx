@@ -130,12 +130,12 @@ export function Contact() {
         <InView as="ul" className="pc-details m-stagger" delay={280}>
           <li>
             <span>Email</span>
-            <a href="mailto:info@namolabs.in">info@namolabs.in</a>
+            <a href="mailto:info@rebellionllp.com">info@rebellionllp.com</a>
           </li>
           <li>
             <span>Web</span>
-            <a href="https://www.namolabs.in/" target="_blank" rel="noopener noreferrer">
-              www.namolabs.in <ArrowUpRight className="h-4 w-4" aria-hidden />
+            <a href="https://rebellionllp.com/" target="_blank" rel="noopener noreferrer">
+              rebellionllp.com <ArrowUpRight className="h-4 w-4" aria-hidden />
             </a>
           </li>
         </InView>

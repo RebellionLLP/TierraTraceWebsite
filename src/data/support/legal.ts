@@ -12,13 +12,13 @@ import type { LegalDoc } from './types';
  * - Personal data collected: the Contact form (name, work email, company, role, industry, message) and the
  *   Support form (name, business email, organisation, category, product/module, subject, description,
  *   privacy acknowledgement), sent to /api/support and emailed to the team via Resend when configured.
- * - Company name shown on the site: "Namo Labs India"; contact email: info@namolabs.in.
+ * - Company name shown on the site: "Rebellion LLP"; contact email: info@rebellionllp.com.
  * Everything else is marked with a `review` block and listed in `checklist`.
  */
 
 export const PRIVACY: LegalDoc = {
   title: 'Privacy Policy',
-  summary: 'How Namo Labs handles personal information collected through the TierraTrace website.',
+  summary: 'How Rebellion handles personal information collected through the TierraTrace website.',
   status: 'draft',
   sections: [
     {
@@ -32,8 +32,8 @@ export const PRIVACY: LegalDoc = {
       id: 'who-we-are',
       title: '2. Who we are',
       body: [
-        { t: 'p', text: 'The website is operated by Namo Labs, which develops TierraTrace. You can contact us at [info@namolabs.in](mailto:info@namolabs.in).' },
-        { t: 'review', text: 'Full registered legal name of the entity responsible for the website (shown on the site as “Namo Labs India”), its registration number and registered address.' },
+        { t: 'p', text: 'The website is operated by Rebellion, which develops TierraTrace. You can contact us at [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
+        { t: 'review', text: 'Full registered legal name of the entity responsible for the website (shown on the site as “Rebellion LLP”), its registration number and registered address.' },
       ],
     },
     {
@@ -96,7 +96,7 @@ export const PRIVACY: LegalDoc = {
       title: '9. Legal bases for processing, where applicable',
       body: [
         { t: 'p', text: 'Where data protection law requires a legal basis, we rely on the basis appropriate to each purpose — for example, your consent or your request when you submit a form, and our legitimate interest in securing the website.' },
-        { t: 'review', text: 'Bases relied on under each applicable law, including India’s Digital Personal Data Protection Act, 2023 and, if the website targets or monitors people in the EU/EEA or UK, the GDPR or UK GDPR. Applicability depends on Namo Labs’ operations and must be confirmed by counsel.' },
+        { t: 'review', text: 'Bases relied on under each applicable law, including India’s Digital Personal Data Protection Act, 2023 and, if the website targets or monitors people in the EU/EEA or UK, the GDPR or UK GDPR. Applicability depends on Rebellion’ operations and must be confirmed by counsel.' },
       ],
     },
     {
@@ -149,7 +149,7 @@ export const PRIVACY: LegalDoc = {
       id: 'rights',
       title: '15. Your privacy rights',
       body: [
-        { t: 'p', text: 'Depending on the law that applies to you, you may have the right to obtain a summary of the personal data we hold about you, to have it corrected, completed, updated or erased, to withdraw consent, to have a grievance addressed, and to nominate someone to exercise your rights on your behalf. To exercise any right, email [info@namolabs.in](mailto:info@namolabs.in).' },
+        { t: 'p', text: 'Depending on the law that applies to you, you may have the right to obtain a summary of the personal data we hold about you, to have it corrected, completed, updated or erased, to withdraw consent, to have a grievance addressed, and to nominate someone to exercise your rights on your behalf. To exercise any right, email [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
         { t: 'review', text: 'The rights that apply and the response process, confirmed by counsel for each applicable law.' },
       ],
     },
@@ -182,7 +182,7 @@ export const PRIVACY: LegalDoc = {
       id: 'contact',
       title: '20. Contact information',
       body: [
-        { t: 'p', text: 'Questions about this policy or your information: [info@namolabs.in](mailto:info@namolabs.in).' },
+        { t: 'p', text: 'Questions about this policy or your information: [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
         { t: 'review', text: 'Postal address, and a named grievance officer or privacy contact if required.' },
       ],
     },
@@ -212,7 +212,7 @@ export const TERMS: LegalDoc = {
       id: 'company',
       title: '2. Company information',
       body: [
-        { t: 'p', text: 'The website is operated by Namo Labs. Contact: [info@namolabs.in](mailto:info@namolabs.in).' },
+        { t: 'p', text: 'The website is operated by Rebellion. Contact: [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
         { t: 'review', text: 'Contracting entity’s full legal name, registration details and registered address.' },
       ],
     },
@@ -261,7 +261,7 @@ export const TERMS: LegalDoc = {
       id: 'ip',
       title: '9. Intellectual property',
       body: [
-        { t: 'p', text: 'TierraTrace and the TierraTrace logo are trademarks used by Namo Labs. Website content is owned by Namo Labs or used under licence. Some photographs are used under Creative Commons licences; credits and licences are listed in the website footer.' },
+        { t: 'p', text: 'TierraTrace and the TierraTrace logo are trademarks used by Rebellion. Website content is owned by Rebellion or used under licence. Some photographs are used under Creative Commons licences; credits and licences are listed in the website footer.' },
         { t: 'review', text: 'Trademark registration status for TierraTrace (the site uses the ™ symbol) and the precise ownership statement.' },
       ],
     },
@@ -321,13 +321,13 @@ export const TERMS: LegalDoc = {
     {
       id: 'law',
       title: '20. Governing law and dispute resolution',
-      body: [{ t: 'review', text: 'Governing law, jurisdiction and any dispute-resolution mechanism, to be decided by Namo Labs with counsel.' }],
+      body: [{ t: 'review', text: 'Governing law, jurisdiction and any dispute-resolution mechanism, to be decided by Rebellion with counsel.' }],
     },
     {
       id: 'contact',
       title: '21. Contact information',
       body: [
-        { t: 'p', text: 'Questions about these terms: [info@namolabs.in](mailto:info@namolabs.in).' },
+        { t: 'p', text: 'Questions about these terms: [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
         { t: 'review', text: 'Postal address for legal notices.' },
       ],
     },

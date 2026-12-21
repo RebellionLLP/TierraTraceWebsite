@@ -175,7 +175,7 @@ const FAQ_RIGHT = [
 
 export default function AtlasPage() {
   useEffect(() => {
-    document.title = 'TierraTrace Atlas — Geospatial Intelligence by Namo Labs';
+    document.title = 'TierraTrace Atlas — Geospatial Intelligence by Rebellion';
   }, []);
 
   return (

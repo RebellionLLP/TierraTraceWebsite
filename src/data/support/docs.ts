@@ -29,7 +29,7 @@ export const DOCS: DocPage[] = [
     description: 'What this documentation covers, how it differs from the Help Center, and how content is verified.',
     updated: U,
     body: [
-      { t: 'p', text: 'This is the reference documentation for TierraTrace by Namo Labs: platform concepts, terminology, module overviews and integration groundwork. For practical answers to common questions, use the [Help Center](/help).' },
+      { t: 'p', text: 'This is the reference documentation for TierraTrace by Rebellion: platform concepts, terminology, module overviews and integration groundwork. For practical answers to common questions, use the [Help Center](/help).' },
       { t: 'h2', id: 'conventions', text: 'Conventions' },
       {
         t: 'list',

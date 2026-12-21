@@ -51,9 +51,9 @@ export const ABOUT = {
 
 export const MISSION = {
   label: 'Our Mission',
-  parent: 'by Namo Labs',
+  parent: 'by Rebellion',
   headline: 'We aim to build more transparent and sustainable supply chains.',
-  body: 'At Namo Labs, we build TierraTrace — a unified platform for digital product passports, traceability and sustainability intelligence. Our mission is to help businesses create more transparent, resilient and sustainable supply chains for a better future.',
+  body: 'At Rebellion, we build TierraTrace — a unified platform for digital product passports, traceability and sustainability intelligence. Our mission is to help businesses create more transparent, resilient and sustainable supply chains for a better future.',
   cta: { label: 'Learn More', to: 'solutions' },
   image: { src: missionLandscape, alt: 'Wind turbines across rolling green fields at sunset' } satisfies Img,
 };
@@ -256,17 +256,17 @@ export const INSIGHTS = {
 };
 
 export const FOOTER = {
-  parent: 'by Namo Labs',
+  parent: 'by Rebellion',
   headline: 'Building a More Transparent and Sustainable World',
   // Only confirmed details. Add a phone number here when one is approved; null hides it.
-  contact: { email: 'info@namolabs.in', phone: null as string | null },
+  contact: { email: 'info@rebellionllp.com', phone: null as string | null },
   columns: [
     {
       title: 'About',
       links: [
         { label: 'Our Story', to: 'about' },
         { label: 'Our Mission', to: 'mission' },
-        { label: 'Careers', to: 'https://namolabs.in/careers' },
+        { label: 'Careers', to: 'https://rebellionllp.com/about' },
         { label: 'Newsroom', to: '/newsroom' },
       ],
     },

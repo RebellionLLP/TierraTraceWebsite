@@ -70,7 +70,7 @@ Set these in Vercel → Project → Settings → Environment Variables (never in
 | `VITE_SUPPORT_ENDPOINT` | no | Frontend override of the endpoint URL (public; defaults to `/api/support`) |
 
 Until the three required variables are set, the function answers `503 unavailable` and the forms tell
-the visitor nothing was sent and offer a pre-filled email to info@namolabs.in instead. For production,
+the visitor nothing was sent and offer a pre-filled email to info@rebellionllp.com instead. For production,
 also add a Vercel Firewall rate-limit rule on `/api/support`.
 
 ### Legal pages

@@ -23,7 +23,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     category: 'getting-started',
     title: 'What is TierraTrace?',
     intro:
-      'TierraTrace, by Rebellion, is a platform for Digital Product Passports, end-to-end traceability and sustainability intelligence. This article explains what it is for and how its modules fit together.',
+      'TierraTrace, by Rebellion LLP, is a platform for Digital Product Passports, end-to-end traceability and sustainability intelligence. This article explains what it is for and how its modules fit together.',
     updated: U,
     keywords: ['overview', 'platform', 'modules', 'rebellion', 'product passport', 'traceability'],
     body: [

@@ -29,7 +29,7 @@ export default function LegalPage({ which }: { which: 'privacy' | 'terms' }) {
           <div>
             <b>Draft — pending legal review. Not yet in effect.</b>
             <p>
-              This document has not been approved by Rebellion and has no effective date yet. Items marked “To be confirmed”
+              This document has not been approved by Rebellion LLP and has no effective date yet. Items marked “To be confirmed”
               are awaiting confirmation. Questions: <a href="mailto:info@rebellionllp.com">info@rebellionllp.com</a>.
             </p>
           </div>

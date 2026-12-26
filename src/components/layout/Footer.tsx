@@ -17,7 +17,7 @@ export function Footer() {
               to="/"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="ft-logo"
-              aria-label="TierraTrace by Rebellion, home"
+              aria-label="TierraTrace by Rebellion LLP, home"
             >
               <img src={logoLight} alt="TierraTrace" width={360} height={163} loading="lazy" />
               <span>{FOOTER.parent}</span>

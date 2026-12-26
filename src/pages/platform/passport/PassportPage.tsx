@@ -5,7 +5,7 @@ import { usePageMeta } from '../../../lib/usePageMeta';
 import '../../home/sections/sections.css';
 import './dpp/dpp.css';
 
-const TITLE = 'Digital Product Passport | TierraTrace by Rebellion';
+const TITLE = 'Digital Product Passport | TierraTrace by Rebellion LLP';
 const DESCRIPTION =
   'Explore TierraTrace Digital Product Passports for connected product information, provenance, supporting evidence and lifecycle records.';
 

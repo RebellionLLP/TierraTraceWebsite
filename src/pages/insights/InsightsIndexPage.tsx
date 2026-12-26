@@ -10,7 +10,7 @@ const DESCRIPTION =
 
 /** Insights hub: search, category filters, articles, dated developments and the source directory. */
 export default function InsightsIndexPage() {
-  usePageMeta({ title: 'Insights | TierraTrace by Rebellion', description: DESCRIPTION, path: '/insights' });
+  usePageMeta({ title: 'Insights | TierraTrace by Rebellion LLP', description: DESCRIPTION, path: '/insights' });
   const [filter, setFilter] = useState<CategoryId | 'all'>('all');
   const shown = PUBLISHED.filter((a) => filter === 'all' || a.category === filter);
 

@@ -37,7 +37,7 @@ function ArticleView({ a }: { a: Article }) {
       datePublished: a.publishedAt,
       dateModified: a.updatedAt ?? a.publishedAt,
       author: { '@type': 'Organization', name: a.author },
-      publisher: { '@type': 'Organization', name: 'Rebellion' },
+      publisher: { '@type': 'Organization', name: 'Rebellion LLP' },
       mainEntityOfPage: `${SITE_URL}/#${articlePath(a)}`,
       citation: refs.map((id) => SOURCE_BY_ID[id].url),
     }),

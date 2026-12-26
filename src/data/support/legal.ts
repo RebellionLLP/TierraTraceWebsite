@@ -18,7 +18,7 @@ import type { LegalDoc } from './types';
 
 export const PRIVACY: LegalDoc = {
   title: 'Privacy Policy',
-  summary: 'How Rebellion handles personal information collected through the TierraTrace website.',
+  summary: 'How Rebellion LLP handles personal information collected through the TierraTrace website.',
   status: 'draft',
   sections: [
     {
@@ -32,7 +32,7 @@ export const PRIVACY: LegalDoc = {
       id: 'who-we-are',
       title: '2. Who we are',
       body: [
-        { t: 'p', text: 'The website is operated by Rebellion, which develops TierraTrace. You can contact us at [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
+        { t: 'p', text: 'The website is operated by Rebellion LLP, which develops TierraTrace. You can contact us at [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
         { t: 'review', text: 'Full registered legal name of the entity responsible for the website (shown on the site as “Rebellion LLP”), its registration number and registered address.' },
       ],
     },
@@ -96,7 +96,7 @@ export const PRIVACY: LegalDoc = {
       title: '9. Legal bases for processing, where applicable',
       body: [
         { t: 'p', text: 'Where data protection law requires a legal basis, we rely on the basis appropriate to each purpose — for example, your consent or your request when you submit a form, and our legitimate interest in securing the website.' },
-        { t: 'review', text: 'Bases relied on under each applicable law, including India’s Digital Personal Data Protection Act, 2023 and, if the website targets or monitors people in the EU/EEA or UK, the GDPR or UK GDPR. Applicability depends on Rebellion’ operations and must be confirmed by counsel.' },
+        { t: 'review', text: 'Bases relied on under each applicable law, including India’s Digital Personal Data Protection Act, 2023 and, if the website targets or monitors people in the EU/EEA or UK, the GDPR or UK GDPR. Applicability depends on Rebellion LLP’ operations and must be confirmed by counsel.' },
       ],
     },
     {
@@ -212,7 +212,7 @@ export const TERMS: LegalDoc = {
       id: 'company',
       title: '2. Company information',
       body: [
-        { t: 'p', text: 'The website is operated by Rebellion. Contact: [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
+        { t: 'p', text: 'The website is operated by Rebellion LLP. Contact: [info@rebellionllp.com](mailto:info@rebellionllp.com).' },
         { t: 'review', text: 'Contracting entity’s full legal name, registration details and registered address.' },
       ],
     },
@@ -261,7 +261,7 @@ export const TERMS: LegalDoc = {
       id: 'ip',
       title: '9. Intellectual property',
       body: [
-        { t: 'p', text: 'TierraTrace and the TierraTrace logo are trademarks used by Rebellion. Website content is owned by Rebellion or used under licence. Some photographs are used under Creative Commons licences; credits and licences are listed in the website footer.' },
+        { t: 'p', text: 'TierraTrace and the TierraTrace logo are trademarks used by Rebellion LLP. Website content is owned by Rebellion LLP or used under licence. Some photographs are used under Creative Commons licences; credits and licences are listed in the website footer.' },
         { t: 'review', text: 'Trademark registration status for TierraTrace (the site uses the ™ symbol) and the precise ownership statement.' },
       ],
     },
@@ -321,7 +321,7 @@ export const TERMS: LegalDoc = {
     {
       id: 'law',
       title: '20. Governing law and dispute resolution',
-      body: [{ t: 'review', text: 'Governing law, jurisdiction and any dispute-resolution mechanism, to be decided by Rebellion with counsel.' }],
+      body: [{ t: 'review', text: 'Governing law, jurisdiction and any dispute-resolution mechanism, to be decided by Rebellion LLP with counsel.' }],
     },
     {
       id: 'contact',

@@ -1,6 +1,12 @@
 import { useId, useState, useEffect, type CSSProperties } from 'react';
 import { ArrowRight, ChevronDown, Database, FileSearch, FileX2, Globe, Sprout } from 'lucide-react';
 import atlasHeroBg from '../../../assets/atlas/atlas-hero.avif';
+import cocoaImg from '../../../assets/atlas/producers/cocoa.webp';
+import coffeeImg from '../../../assets/atlas/producers/coffee.webp';
+import palmOilImg from '../../../assets/atlas/producers/palm-oil.webp';
+import rubberImg from '../../../assets/atlas/producers/rubber.webp';
+import soyImg from '../../../assets/atlas/producers/soy.webp';
+import woodImg from '../../../assets/atlas/producers/wood.webp';
 import { SmartLink } from '../../../components/ui';
 import { AtlasFeaturesSection } from './AtlasFeaturesSection';
 import { AtlasWorkflowSection } from './AtlasWorkflowSection';
@@ -90,6 +96,16 @@ const AUDIENCES = [
       },
     ],
   },
+] as const;
+
+/** The commodity name is part of each photo, so it is repeated as alt text rather than as a visible caption. */
+const PRODUCERS = [
+  { name: 'Palm oil', image: palmOilImg, width: 912, height: 914 },
+  { name: 'Cocoa', image: cocoaImg, width: 914, height: 918 },
+  { name: 'Coffee', image: coffeeImg, width: 912, height: 918 },
+  { name: 'Rubber', image: rubberImg, width: 914, height: 918 },
+  { name: 'Wood', image: woodImg, width: 914, height: 916 },
+  { name: 'Soy', image: soyImg, width: 908, height: 988 },
 ] as const;
 
 const FAQ_LEFT = [
@@ -314,6 +330,25 @@ function AtlasAudiencesSection() {
               </article>
             );
           })}
+        </div>
+
+        <div className="at-prod">
+          <header className="at-prod-head">
+            <h2 id="at-prod-title" className="at-prod-title">
+              Producers we support
+            </h2>
+            <p className="at-prod-lead">
+              TierraTrace Atlas supports producers of key commodities covered by the EUDR.
+            </p>
+          </header>
+
+          <ul className="at-prod-grid" aria-labelledby="at-prod-title">
+            {PRODUCERS.map((item) => (
+              <li key={item.name} className="at-prod-card">
+                <img src={item.image} width={item.width} height={item.height} alt={item.name} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

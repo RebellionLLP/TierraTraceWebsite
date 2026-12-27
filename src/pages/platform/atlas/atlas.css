@@ -391,7 +391,50 @@
 }
 
 .at-prod-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.at-prod-copy {
   max-width: 720px;
+}
+
+.at-prod-nav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.at-prod-btn {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #aadab9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--at-green-ink);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.at-prod-btn:hover:not(:disabled) {
+  background: #f1faf4;
+}
+
+.at-prod-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.at-prod-btn:focus-visible,
+.at-prod-track:focus-visible {
+  outline: 2px solid var(--at-green-ink);
+  outline-offset: 3px;
 }
 
 .at-prod-title {
@@ -410,20 +453,41 @@
   color: var(--at-muted);
 }
 
-.at-prod-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Runs to the right edge so the next card is always partly visible */
+.at-prod-track {
+  display: flex;
   gap: clamp(12px, 1.7vw, 24px);
-  margin: clamp(28px, 3vw, 40px) 0 0;
+  margin: clamp(28px, 3vw, 40px) calc(-1 * var(--at-px)) 0 0;
   padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
   list-style: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.at-prod-track::-webkit-scrollbar {
+  display: none;
+}
+
+.at-prod-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
 }
 
 .at-prod-card {
+  flex: 0 0 clamp(240px, 27vw, 380px);
+  scroll-snap-align: start;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 20px;
   background: #f1faf4;
+}
+
+.at-prod-card:last-child {
+  margin-right: var(--at-px);
 }
 
 /* Anchored to the bottom so the printed names line up across photos of slightly different heights */
@@ -683,10 +747,6 @@
    ========================================================================== */
 
 @media (max-width: 960px) {
-  .at-prod-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .at-hero {
     min-height: clamp(620px, 82svh, 760px);
   }
@@ -713,6 +773,11 @@
 }
 
 @media (max-width: 560px) {
+  .at-prod-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .at-hero {
     min-height: clamp(520px, 76svh, 660px);
   }
@@ -764,6 +829,7 @@
   .at-btn-arrow,
   .at-cta-btn,
   .at-cta-arrow,
+  .at-prod-btn,
   .at-faq-chev {
     transition: none;
   }

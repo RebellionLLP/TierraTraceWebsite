@@ -1,5 +1,5 @@
 import { useId, useState, useEffect, type CSSProperties } from 'react';
-import { ArrowRight, ChevronDown, Database, FileSearch, FileX2, Globe, Sprout } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Database, FileSearch, FileX2, Globe, Sprout } from 'lucide-react';
 import atlasHeroBg from '../../../assets/atlas/atlas-hero.avif';
 import cocoaImg from '../../../assets/atlas/producers/cocoa.webp';
 import coffeeImg from '../../../assets/atlas/producers/coffee.webp';
@@ -8,6 +8,7 @@ import rubberImg from '../../../assets/atlas/producers/rubber.webp';
 import soyImg from '../../../assets/atlas/producers/soy.webp';
 import woodImg from '../../../assets/atlas/producers/wood.webp';
 import { SmartLink } from '../../../components/ui';
+import { useScrollTrack } from '../../../lib/useScrollTrack';
 import { AtlasFeaturesSection } from './AtlasFeaturesSection';
 import { AtlasWorkflowSection } from './AtlasWorkflowSection';
 import { AtlasWorkspaceDemo } from './AtlasWorkspaceDemo';
@@ -332,26 +333,51 @@ function AtlasAudiencesSection() {
           })}
         </div>
 
-        <div className="at-prod">
-          <header className="at-prod-head">
-            <h2 id="at-prod-title" className="at-prod-title">
-              Producers we support
-            </h2>
-            <p className="at-prod-lead">
-              TierraTrace Atlas supports producers of key commodities covered by the EUDR.
-            </p>
-          </header>
-
-          <ul className="at-prod-grid" aria-labelledby="at-prod-title">
-            {PRODUCERS.map((item) => (
-              <li key={item.name} className="at-prod-card">
-                <img src={item.image} width={item.width} height={item.height} alt={item.name} loading="lazy" decoding="async" />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <AtlasProducers />
       </div>
     </section>
+  );
+}
+
+/** Commodity photos in a horizontal scroll-snap row: swipe, drag, arrow keys or previous/next buttons. */
+function AtlasProducers() {
+  const { ref, canPrev, canNext, step } = useScrollTrack<HTMLUListElement>();
+
+  return (
+    <div className="at-prod">
+      <header className="at-prod-head">
+        <div className="at-prod-copy">
+          <h2 id="at-prod-title" className="at-prod-title">
+            Producers we support
+          </h2>
+          <p className="at-prod-lead">TierraTrace Atlas supports producers of key commodities covered by the EUDR.</p>
+        </div>
+        <div className="at-prod-nav" role="group" aria-label="Browse producers">
+          <button type="button" className="at-prod-btn" onClick={() => step(-1)} disabled={!canPrev} aria-label="Previous">
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button type="button" className="at-prod-btn" onClick={() => step(1)} disabled={!canNext} aria-label="Next">
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
+      <ul ref={ref} className="at-prod-track" aria-labelledby="at-prod-title" tabIndex={0}>
+        {PRODUCERS.map((item) => (
+          <li key={item.name} className="at-prod-card">
+            <img
+              src={item.image}
+              width={item.width}
+              height={item.height}
+              alt={item.name}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

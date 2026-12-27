@@ -153,7 +153,7 @@ function EventPanel({
               <Field label="Event" value={stage.event} />
               <Field label="Organisation" value={stage.organisation} />
               <Field label="Date & time" value={stage.time} note={ok ? 'Sample data' : undefined} />
-              <Field label="Transaction ref." value={stage.txRef} mono={ok} />
+              <Field label="Record ref." value={stage.txRef} mono={ok} />
               <Field
                 label="Evidence"
                 value={ok ? `${stage.evidence.length} documents linked` : 'None attached'}
@@ -195,7 +195,7 @@ function EventPanel({
                         <span>Document hash</span> <code>{selected.hash}</code>
                       </p>
                       <p>
-                        <span>Anchored in</span> <code>{stage.eventId}</code>
+                        <span>Recorded in</span> <code>{stage.eventId}</code>
                       </p>
                     </div>
                   )}
@@ -217,7 +217,7 @@ function EventPanel({
                 <dd>{t.ledger}</dd>
               </div>
               <div>
-                <dt>Block</dt>
+                <dt>Entry</dt>
                 <dd className="is-mono">{stage.block}</dd>
               </div>
               <div>

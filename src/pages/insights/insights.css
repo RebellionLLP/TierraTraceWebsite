@@ -6,7 +6,7 @@
 .ins {
   --ins-ink: #101512;
   --ins-text: #50565a;
-  --ins-muted: #767c78;
+  --ins-muted: #6a706c;
   --ins-line: #e5e9e6;
   --ins-soft: #f1f3f1;
   --ins-pad: max(calc(clamp(20px, 6vw, 96px) + env(safe-area-inset-left, 0px)), calc((100% - 1240px) / 2));

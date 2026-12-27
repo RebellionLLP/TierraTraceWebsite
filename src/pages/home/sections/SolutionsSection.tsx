@@ -53,7 +53,7 @@ export function SolutionsSection() {
                     </SmartLink>
                   </p>
                   <div className="so-figure">
-                    <img src={s.image.src} alt={s.image.alt} loading="lazy" decoding="async" />
+                    <img src={s.image.src} srcSet={s.image.srcSet} sizes="(max-width: 767px) 360px, 640px" alt={s.image.alt} loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import tee from '../assets/passport/cotton-tee.webp';
+import teeSmall from '../assets/passport/cotton-tee-small.webp';
 import qr from '../assets/passport/demo-qr.svg';
 import imgApparel from '../assets/industries/textiles-apparel.webp';
 import imgAutomotive from '../assets/industries/automotive-supply-chain.webp';
@@ -18,7 +19,7 @@ import imgForest from '../assets/frameworks/forest-mist.webp';
 export const DPP_DEMO_URL = 'https://tierratrace.in/#/platform/passport?s=dpp-demo';
 
 export const DPP_ASSETS = {
-  tee: { src: tee, width: 1278, height: 1275, alt: 'An off-white organic cotton crew-neck T-shirt with a TierraTrace hangtag' },
+  tee: { src: tee, srcSet: `${teeSmall} 720w, ${tee} 1278w`, thumb: teeSmall, width: 1278, height: 1275, alt: 'An off-white organic cotton crew-neck T-shirt with a TierraTrace hangtag' },
   qr,
   woven: imgWoven,
   forest: imgForest,

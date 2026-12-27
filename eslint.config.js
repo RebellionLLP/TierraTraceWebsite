@@ -3,7 +3,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 
 // Typecheck (tsc) already runs in CI; this adds the standard TypeScript rules and the React hooks rules.
 export default tseslint.config(
-  { ignores: ['dist', 'preview', 'node_modules', 'public'] },
+  { ignores: ['dist', 'dist-ssr', 'preview', 'node_modules', 'public'] },
   ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {

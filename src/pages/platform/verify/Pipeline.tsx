@@ -7,7 +7,7 @@ const STAGES = [
   ['Resolve', 'Identifier maps to a published passport version'],
   ['Integrity', 'Payload hash matches the signed manifest'],
   ['Signature', 'Ed25519 signature valid; signer in trust registry'],
-  ['Anchor', 'Ledger inclusion proof validates against the root'],
+  ['Version', 'The published version, not a later draft'],
   ['Lifecycle', 'Published — not withdrawn, not recalled'],
   ['Claims', 'Certificates current; supplier in good standing'],
   ['Risk', 'No blocking fraud or watchlist condition'],

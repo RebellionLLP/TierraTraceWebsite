@@ -1,4 +1,5 @@
-import { useId, useState, useEffect, type CSSProperties } from 'react';
+import { useId, useState, type CSSProperties } from 'react';
+import { usePageMeta } from '../../../lib/usePageMeta';
 import { ArrowLeft, ArrowRight, ChevronDown, Database, FileSearch, FileX2, Globe, Sprout } from 'lucide-react';
 import atlasHeroBg from '../../../assets/atlas/atlas-hero.avif';
 import cocoaImg from '../../../assets/atlas/producers/cocoa.webp';
@@ -191,9 +192,11 @@ const FAQ_RIGHT = [
 ] as const;
 
 export default function AtlasPage() {
-  useEffect(() => {
-    document.title = 'TierraTrace Atlas — Geospatial Intelligence by Rebellion LLP';
-  }, []);
+  usePageMeta({
+    title: 'EUDR Plot Mapping & Geospatial Data | TierraTrace Atlas',
+    description: 'Map supplier plots, check boundaries and review land-use change with satellite imagery, for EUDR and supply-chain due diligence work.',
+    path: '/platform/atlas',
+  });
 
   return (
     <div className="at-page">
@@ -244,14 +247,14 @@ function AtlasHero() {
       <div className="at-hero-inner">
         <div className="at-hero-copy">
           <h1 id="at-hero-title" className="at-headline">
-            <span>TURN GEOSPATIAL</span>
+            <span>TURN GEOSPATIAL</span>{' '}
             <span>DATA INTO SUPPLY-</span>
             <span>CHAIN INTELLIGENCE</span>
           </h1>
 
           <p className="at-lead">
-            <span>Combine satellite imagery, LiDAR and spatial analysis</span>
-            <span>to understand land-use change, verify plot boundaries</span>
+            <span>Combine satellite imagery, LiDAR and spatial analysis</span>{' '}
+            <span>to understand land-use change, verify plot boundaries</span>{' '}
             <span>and assess environmental risk.</span>
           </p>
 

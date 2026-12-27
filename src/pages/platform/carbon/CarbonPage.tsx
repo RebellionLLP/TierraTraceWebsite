@@ -11,7 +11,7 @@ const LEAD =
 
 // Content follows docs/prd/web-carbon.md (§1–3, §8, §12.7–12.19).
 export default function CarbonPage() {
-  usePageMeta({ title: 'TierraTrace Carbon — Carbon footprint & sustainability', description: LEAD, path: '/platform/carbon' });
+  usePageMeta({ title: 'Product Carbon Footprint Software | TierraTrace Carbon', description: 'Calculate product carbon footprints from recorded activity and emission factors, and trace every figure back to its source records.', path: '/platform/carbon' });
   return (
     <>
       <ProductHero

@@ -38,12 +38,12 @@ function ArticleView({ a }: { a: Article }) {
       dateModified: a.updatedAt ?? a.publishedAt,
       author: { '@type': 'Organization', name: a.author },
       publisher: { '@type': 'Organization', name: 'Rebellion LLP' },
-      mainEntityOfPage: `${SITE_URL}/#${articlePath(a)}`,
+      mainEntityOfPage: `${SITE_URL}${articlePath(a)}`,
       citation: refs.map((id) => SOURCE_BY_ID[id].url),
     }),
     [a, refs],
   );
-  usePageMeta({ title: `${a.title} | TierraTrace Insights`, description: a.excerpt, path: articlePath(a), image: c.image.src, jsonLd });
+  usePageMeta({ title: a.seoTitle ?? `${a.title} | TierraTrace`, description: a.excerpt, path: articlePath(a), image: c.image.src, jsonLd });
 
   const Cite = ({ ids }: { ids?: string[] }) =>
     ids?.length ? (
@@ -54,7 +54,7 @@ function ArticleView({ a }: { a: Article }) {
             href={`#ref-${id}`}
             aria-label={`Source ${num(id)}: ${SOURCE_BY_ID[id].title}`}
             onClick={(e) => {
-              // hash routing: scroll to the reference instead of changing the route
+              // scroll to the reference without changing the address
               e.preventDefault();
               document.getElementById(`ref-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }}

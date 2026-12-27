@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 export const SITE_URL = 'https://www.tierratrace.in';
 
-type Meta = {
+export type PageMeta = {
   title: string;
   description: string;
   path: string;
@@ -11,59 +11,72 @@ type Meta = {
   jsonLd?: object;
 };
 
-/** Sets a <meta> tag and returns a function that puts it back (or removes it if this call created it). */
-function setMeta(attr: 'name' | 'property', key: string, value: string): () => void {
+/** Search results cut descriptions at about 160 characters, so long ones end at a whole word instead. */
+export const clip = (text: string, max = 160) =>
+  text.length <= max ? text : `${text.slice(0, max - 1).replace(/[\s,;:—-]+\S*$/, '')}…`;
+
+export const pageUrl = (path: string) => SITE_URL + path;
+
+let recorded: PageMeta | null = null;
+/** Prerender only: the metadata of the page that was just rendered. */
+export function takePageMeta() {
+  const meta = recorded;
+  recorded = null;
+  return meta;
+}
+function record(meta: PageMeta) {
+  if (import.meta.env.SSR) recorded = meta;
+}
+
+function setMeta(attr: 'name' | 'property', key: string, value: string | null) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-  const prev = el?.content;
+  if (value === null) return el?.remove();
   if (!el) {
     el = document.createElement('meta');
     el.setAttribute(attr, key);
     document.head.appendChild(el);
   }
   el.content = value;
-  const node = el;
-  return () => (prev === undefined ? node.remove() : (node.content = prev));
 }
 
 /**
- * Title, description, canonical, Open Graph and optional JSON-LD for a page. The site uses hash routing,
- * so canonical URLs include the hash route; everything set here is restored when the page unmounts, so the
- * defaults in index.html come back.
+ * Title, description, canonical, Open Graph and optional JSON-LD for a page. Every page must call it:
+ * the build writes these values into that page's HTML (scripts/prerender.mjs), and in the browser they
+ * change when the visitor moves to another page.
  */
-export function usePageMeta({ title, description, path, image, noindex, jsonLd }: Meta) {
+export function usePageMeta(meta: PageMeta) {
+  record(meta);
+  const { title, description, path, image, noindex, jsonLd } = meta;
   useEffect(() => {
-    const prevTitle = document.title;
-    const url = `${SITE_URL}/#${path}`;
+    const short = clip(description);
+    const url = pageUrl(path);
     document.title = title;
-    const undo = [
-      setMeta('name', 'description', description),
-      setMeta('property', 'og:title', title),
-      setMeta('property', 'og:description', description),
-      setMeta('property', 'og:url', url),
-      setMeta('property', 'og:type', jsonLd ? 'article' : 'website'),
-    ];
-    if (image) undo.push(setMeta('property', 'og:image', new URL(image, window.location.origin).href));
-    if (noindex) undo.push(setMeta('name', 'robots', 'noindex'));
-    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const createdLink = !link;
-    if (!link) {
-      link = document.createElement('link');
+    setMeta('name', 'description', short);
+    setMeta('name', 'robots', noindex ? 'noindex' : null);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', short);
+    setMeta('property', 'og:url', url);
+    setMeta('property', 'og:type', jsonLd ? 'article' : 'website');
+    setMeta('property', 'og:image', SITE_URL + (image ?? '/og-image.png'));
+
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+    if (!noindex) {
+      const link = document.createElement('link');
       link.rel = 'canonical';
+      link.href = url;
       document.head.appendChild(link);
     }
-    link.href = url;
-    let script: HTMLScriptElement | null = null;
-    if (jsonLd) {
-      script = document.createElement('script');
+
+    // Structured data that belongs to one page only, whether it came from the build or from here.
+    document.head.querySelectorAll('script[data-page-ld]').forEach((el) => {
+      if (el.getAttribute('data-page-ld') !== path) el.remove();
+    });
+    if (jsonLd && !document.head.querySelector('script[data-page-ld]')) {
+      const script = document.createElement('script');
       script.type = 'application/ld+json';
+      script.dataset.pageLd = path;
       script.textContent = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-    return () => {
-      document.title = prevTitle;
-      undo.forEach((fn) => fn());
-      if (createdLink) link?.remove();
-      script?.remove();
-    };
   }, [title, description, path, image, noindex, jsonLd]);
 }

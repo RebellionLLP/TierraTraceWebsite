@@ -11,7 +11,7 @@ const LEAD =
 
 // Content follows docs/prd/web-core.md §58–59 and docs/plan/web-insights-build-plan.md.
 export default function InsightsPage() {
-  usePageMeta({ title: 'TierraTrace Insights — Analytics & supply chain intelligence', description: LEAD, path: '/platform/insights' });
+  usePageMeta({ title: 'Traceability Dashboards & Reports | TierraTrace', description: 'Dashboards and reports built on your traceability records, with every metric defined and every chart linked to the records behind it.', path: '/platform/insights' });
   return (
     <>
       <ProductHero

@@ -80,6 +80,8 @@ export type Article = {
   category: CategoryId;
   status: 'draft' | 'review' | 'published';
   title: string;
+  /** shorter title for search results, when `title` is too long for them */
+  seoTitle?: string;
   excerpt: string;
   summary: string[];
   author: string;

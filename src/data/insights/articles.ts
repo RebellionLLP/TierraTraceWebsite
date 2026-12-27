@@ -15,6 +15,7 @@ export const ARTICLES: Article[] = [
     category: 'digital-product-passports',
     status: 'published',
     title: 'Digital Product Passports: where EU policy stands in 2026',
+    seoTitle: 'EU Digital Product Passport Rules in 2026 | TierraTrace',
     excerpt:
       'The ESPR is in force and defines what a passport must be, but product-specific obligations arrive only through delegated acts. Batteries get the first fixed passport date, in February 2027.',
     summary: [
@@ -109,6 +110,7 @@ export const ARTICLES: Article[] = [
     category: 'supply-chain-traceability',
     status: 'published',
     title: 'Designing lot-level traceability across multi-tier supply chains',
+    seoTitle: 'How to Design Lot-Level Traceability | TierraTrace',
     excerpt:
       'Legal minimums often require knowing one step back and one step forward. Answering a recall or a due diligence question needs more: identified lots, recorded transformations and an explicit chain-of-custody model.',
     summary: [
@@ -198,11 +200,12 @@ export const ARTICLES: Article[] = [
     category: 'sustainability-intelligence',
     status: 'published',
     title: 'Building reliable evidence trails for sustainability data',
+    seoTitle: 'Evidence Trails for Sustainability Data | TierraTrace',
     excerpt:
       'EU reporting scope has narrowed and the ESRS have been simplified, but assurance has not gone away. Reported figures still need to trace back to records someone can check.',
     summary: [
       'Omnibus I (Directive (EU) 2026/470) limits CSRD reporting to undertakings with more than EUR 450 million net turnover and more than 1,000 employees.',
-      'The simplified ESRS (Delegated Regulation (EU) 2026/1563) were published on 21 September 2026, enter into force on 10 November 2026 and apply to financial years from 1 January 2027. Double materiality is retained.',
+      'The simplified ESRS (Delegated Regulation (EU) 2026/1563) were published on 21 September 2026, entered into force on 10 November 2026 and apply to financial years from 1 January 2027. Double materiality is retained.',
       'Limited assurance remains; the deadline for the Commission to adopt EU limited-assurance standards moved to 1 July 2027.',
       'Fewer datapoints raise the value of each one: every reported figure should resolve to a source record, a method and an owner.',
     ],
@@ -224,13 +227,13 @@ export const ARTICLES: Article[] = [
       },
       {
         t: 'p',
-        text: 'Delegated Regulation (EU) 2026/1563, adopted on 3 July 2026 and published on 21 September 2026, revises the first set of ESRS. It enters into force on 10 November 2026 and applies to financial years beginning on or after 1 January 2027; for financial year 2026, undertakings must state which version of the standards they apply. Double materiality remains part of the standards.',
+        text: 'Delegated Regulation (EU) 2026/1563, adopted on 3 July 2026 and published on 21 September 2026, revises the first set of ESRS. It entered into force on 10 November 2026 and applies to financial years beginning on or after 1 January 2027; for financial year 2026, undertakings must state which version of the standards they apply. Double materiality remains part of the standards.',
         cite: ['esrs-2026', 'efrag-esrs'],
       },
       {
         t: 'note',
         title: 'Status as of our last check',
-        text: 'On 21 October 2026 the simplified ESRS had been adopted and published but were not yet in force. Until 10 November 2026, the first set of ESRS (Delegated Regulation (EU) 2023/2772) is the standard in force.',
+        text: 'On 27 December 2026 the simplified ESRS were in force. They apply to financial years beginning on or after 1 January 2027. The first set of ESRS came with Delegated Regulation (EU) 2023/2772, which this act amends.',
         cite: ['esrs-2026', 'esrs-1'],
       },
       { t: 'h2', text: 'Assurance has been delayed, not removed' },
@@ -282,6 +285,7 @@ export const ARTICLES: Article[] = [
     category: 'compliance-readiness',
     status: 'published',
     title: 'Compliance readiness: what is in force, what applies later, and what has moved',
+    seoTitle: 'EU Supply Chain Rules: Dates and Changes | TierraTrace',
     excerpt:
       'Between April 2025 and September 2026, four EU acts changed the dates or scope of product and supply-chain rules. A dated view of where each stands, and how to prepare without over-reading proposals.',
     summary: [

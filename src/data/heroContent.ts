@@ -1,6 +1,9 @@
 import landscape from '../assets/hero/tierratrace-hero-landscape.webp';
-import landscapeSmall from '../assets/hero/tierratrace-hero-landscape-small.webp';
+import landscapeAvif from '../assets/hero/tierratrace-hero-landscape.avif';
+import landscapeSmall from '../assets/hero/tierratrace-hero-landscape-small.avif';
 import foreground from '../assets/hero/tierratrace-hero-foreground.webp';
+import foregroundAvif from '../assets/hero/tierratrace-hero-foreground.avif';
+import foregroundSmall from '../assets/hero/tierratrace-hero-foreground-small.avif';
 
 /**
  * Everything the landing hero says or links to lives here (the header lives in components/layout/Nav).
@@ -17,15 +20,15 @@ export type HeroContent = {
   background: {
     /** Full landscape photo (1577×997). Swap this file to change the scene. */
     src: string;
-    /** Smaller variant served to narrow viewports. */
-    srcSmall: string;
+    /** AVIF copies: full size, and 1000px wide for phones. Regenerate both when `src` changes. */
+    avif: { full: string; small: string };
     width: number;
     height: number;
     /**
      * Optional cut-out of whatever should stand IN FRONT of the wordmark (here: hills, turbines, cooling tower),
      * same size as `src`. Set to null when swapping in a new photo without a matching cut-out.
      */
-    foreground: string | null;
+    foreground: { src: string; avif: { full: string; small: string } } | null;
     /**
      * Crop focus as 0–1 fractions (object-position): `x`/`y` for landscape viewports, `portraitX` for
      * portrait ones. `horizon` is where the horizon sits in the photo (0–1 of its height); the wordmark's
@@ -46,10 +49,10 @@ export const HERO: HeroContent = {
   cta: { label: 'Explore Our Solutions', to: 'solutions' },
   background: {
     src: landscape,
-    srcSmall: landscapeSmall,
+    avif: { full: landscapeAvif, small: landscapeSmall },
     width: 1577,
     height: 997,
-    foreground,
+    foreground: { src: foreground, avif: { full: foregroundAvif, small: foregroundSmall } },
     focus: { x: 0.5, y: 0.6, portraitX: 0.52 },
     horizon: 0.456,
     alt: 'Wind turbines and a cooling tower above a green field with solar panels at sunset',

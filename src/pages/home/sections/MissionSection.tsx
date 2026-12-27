@@ -11,7 +11,7 @@ export function MissionSection() {
     <section id="mission" className="ms" aria-labelledby="mission-title">
       <div className="ms-media">
         <div className="ms-par m-parallax">
-          <img src={MISSION.image.src} alt={MISSION.image.alt} width={1649} height={954} loading="lazy" decoding="async" />
+          <img src={MISSION.image.src} srcSet={MISSION.image.srcSet} sizes="(max-width: 767px) 420px, 1649px" alt={MISSION.image.alt} width={1649} height={954} loading="lazy" decoding="async" />
         </div>
       </div>
 

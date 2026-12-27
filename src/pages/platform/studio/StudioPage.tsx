@@ -6,7 +6,7 @@ import { StudioAudiencesSection, StudioCapabilitiesSection, StudioFrameworksSect
 
 export default function StudioPage() {
   usePageMeta({
-    title: 'TierraTrace Studio — AI Compliance & Reporting Canvas',
+    title: 'Sustainability Reporting Software | TierraTrace Studio',
     description: 'A simple 6-step procedure for all companies to collect, analyse, report and comply with global sustainability standards.',
     path: '/platform/studio',
   });

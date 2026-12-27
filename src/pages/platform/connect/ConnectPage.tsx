@@ -11,7 +11,7 @@ const LEAD =
 
 // Content follows docs/prd/web-connect.md (§1–2, §7.3, §8.4, §18, §25, §26).
 export default function ConnectPage() {
-  usePageMeta({ title: 'TierraTrace Connect — APIs & ERP integrations', description: LEAD, path: '/platform/connect' });
+  usePageMeta({ title: 'ERP & Factory System Integrations | TierraTrace Connect', description: 'Bring product, batch and supplier data into TierraTrace from ERP systems, shop-floor devices and partner files.', path: '/platform/connect' });
   return (
     <>
       <ProductHero

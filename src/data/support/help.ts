@@ -24,13 +24,22 @@ export const HELP_ARTICLES: HelpArticle[] = [
     title: 'What is TierraTrace?',
     intro:
       'TierraTrace, by Rebellion LLP, is a platform for Digital Product Passports, end-to-end traceability and sustainability intelligence. This article explains what it is for and how its modules fit together.',
-    updated: U,
-    keywords: ['overview', 'platform', 'modules', 'rebellion', 'product passport', 'traceability'],
+    updated: '2026-12-27',
+    keywords: ['overview', 'platform', 'modules', 'rebellion', 'product passport', 'traceability', 'terratrace', 'name'],
     body: [
       { t: 'h2', id: 'purpose', text: 'What TierraTrace is for' },
       {
         t: 'p',
         text: 'TierraTrace connects product information, supply chain records and supporting evidence so that organisations can describe a product’s identity, origin and journey, and share the right parts of that record with the right people.',
+      },
+      {
+        t: 'p',
+        text: 'It is made for manufacturers and exporters, and it is now in testing. Rebellion LLP, a technology company in Tamil Nadu, India, builds it.',
+      },
+      { t: 'h2', id: 'name', text: 'TierraTrace or TerraTrace?' },
+      {
+        t: 'p',
+        text: 'This is TierraTrace, spelled with an “i”, at tierratrace.in. Other projects and companies use the similar name TerraTrace, for example a research tool for land-use mapping. They are not connected with TierraTrace or Rebellion LLP.',
       },
       { t: 'h2', id: 'modules', text: 'The modules' },
       {

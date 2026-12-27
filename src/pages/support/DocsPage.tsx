@@ -26,7 +26,7 @@ function DocView({ slug }: { slug: string }) {
   const [navOpen, setNavOpen] = useState(false);
 
   usePageMeta({
-    title: slug === 'overview' ? 'TierraTrace Documentation | Product and API Reference' : `${page.title} | TierraTrace Documentation`,
+    title: slug === 'overview' ? 'Documentation | TierraTrace' : `${page.title} | TierraTrace Docs`,
     description: page.description,
     path: slug === 'overview' ? '/docs' : `/docs/${slug}`,
   });

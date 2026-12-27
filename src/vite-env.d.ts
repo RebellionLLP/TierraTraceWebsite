@@ -5,6 +5,8 @@ declare module "*.avif" { const src: string; export default src; }
 declare module "*.svg" { const src: string; export default src; }
 
 interface ImportMetaEnv {
+  readonly MODE: string;
+  readonly SSR: boolean;
   /** Optional override for the support endpoint (a public URL, never a secret). Defaults to /api/support. */
   readonly VITE_SUPPORT_ENDPOINT?: string;
 }

@@ -79,7 +79,7 @@ export function Words({
 /** Counts up to `to` the first time it scrolls into view. */
 export function CountUp({ to, duration = 1400 }: { to: number; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(to); // the page HTML carries the real number
   useEffect(() => {
     const el = ref.current;
     if (!el) return;

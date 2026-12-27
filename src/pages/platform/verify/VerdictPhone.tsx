@@ -82,7 +82,7 @@ export function VerdictPhone() {
                 {[
                   ['Signed by', 'Brand workspace identity'],
                   ['Signature', ok ? 'Valid · Ed25519' : v === 'failed' ? 'Does not match' : v === 'inconclusive' ? 'Not checked' : 'Valid · Ed25519'],
-                  ['Ledger anchor', ok || v === 'recalled' ? 'Included · block 1,284,551' : v === 'failed' ? 'Mismatch' : 'Unavailable'],
+                  ['Published record', ok || v === 'recalled' ? 'Unchanged' : v === 'failed' ? 'Does not match' : 'Not checked'],
                 ].map(([k, val]) => (
                   <li key={k} className="flex items-center justify-between gap-2 rounded-lg bg-[#fafbfa] px-2.5 py-2">
                     <span className="text-tt-muted">{k}</span>

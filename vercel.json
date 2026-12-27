@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/solutions/digital-product-passport", "destination": "/platform/passport", "permanent": true },
+    { "source": "/docs/overview", "destination": "/docs", "permanent": true },
+    { "source": "/insights/digital-product-passports-for-global-supply-chains", "destination": "/insights/digital-product-passports", "permanent": true },
+    { "source": "/insights/end-to-end-traceability-from-source-to-shelf", "destination": "/insights/supply-chain-traceability", "permanent": true },
+    { "source": "/insights/tierratrace-studio-for-sustainability-intelligence", "destination": "/insights/sustainability-intelligence", "permanent": true },
+    { "source": "/insights/building-compliance-readiness-across-industries", "destination": "/insights/compliance-readiness", "permanent": true }
+  ]
+}

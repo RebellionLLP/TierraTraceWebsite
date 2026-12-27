@@ -15,6 +15,7 @@ export const ARTICLES: Article[] = [
     category: 'digital-product-passports',
     status: 'published',
     title: 'Digital Product Passports: where EU policy stands in 2026',
+    seoTitle: 'EU Digital Product Passport Rules in 2026 | TierraTrace',
     excerpt:
       'The ESPR is in force and defines what a passport must be, but product-specific obligations arrive only through delegated acts. Batteries get the first fixed passport date, in February 2027.',
     summary: [
@@ -109,6 +110,7 @@ export const ARTICLES: Article[] = [
     category: 'supply-chain-traceability',
     status: 'published',
     title: 'Designing lot-level traceability across multi-tier supply chains',
+    seoTitle: 'How to Design Lot-Level Traceability | TierraTrace',
     excerpt:
       'Legal minimums often require knowing one step back and one step forward. Answering a recall or a due diligence question needs more: identified lots, recorded transformations and an explicit chain-of-custody model.',
     summary: [
@@ -198,6 +200,7 @@ export const ARTICLES: Article[] = [
     category: 'sustainability-intelligence',
     status: 'published',
     title: 'Building reliable evidence trails for sustainability data',
+    seoTitle: 'Evidence Trails for Sustainability Data | TierraTrace',
     excerpt:
       'EU reporting scope has narrowed and the ESRS have been simplified, but assurance has not gone away. Reported figures still need to trace back to records someone can check.',
     summary: [
@@ -282,6 +285,7 @@ export const ARTICLES: Article[] = [
     category: 'compliance-readiness',
     status: 'published',
     title: 'Compliance readiness: what is in force, what applies later, and what has moved',
+    seoTitle: 'EU Supply Chain Rules: Dates and Changes | TierraTrace',
     excerpt:
       'Between April 2025 and September 2026, four EU acts changed the dates or scope of product and supply-chain rules. A dated view of where each stands, and how to prepare without over-reading proposals.',
     summary: [

@@ -7,7 +7,7 @@ import './insights.css';
 /** The page each homepage Insights card opens: its articles, tracker, developments and sources. */
 export default function InsightCategoryPage({ category: c }: { category: Category }) {
   usePageMeta({
-    title: `${c.name} | TierraTrace Insights`,
+    title: `${c.name} Guides & Updates | TierraTrace`,
     description: c.description,
     path: `/insights/${c.id}`,
     image: c.image.src,

@@ -7,8 +7,8 @@ import { usePageMeta } from '../../../lib/usePageMeta';
 
 export default function TracePage() {
   usePageMeta({
-    title: 'TierraTrace Trace — End-to-end traceability',
-    description: 'Connect product and material journeys across suppliers, manufacturing, distribution and downstream stakeholders.',
+    title: 'Batch & Supply Chain Traceability Software | TierraTrace',
+    description: 'Follow a lot from supplier to shipment and back. Link batches, movements and certificates so you can answer buyers and scope a recall.',
     path: '/platform/trace',
   });
   return (

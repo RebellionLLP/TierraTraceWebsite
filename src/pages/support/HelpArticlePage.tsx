@@ -17,7 +17,7 @@ export default function HelpArticlePage() {
 }
 
 function Article({ a }: { a: HelpArticle }) {
-  usePageMeta({ title: `${a.title} | TierraTrace Help Center`, description: a.intro, path: `/help/${a.slug}` });
+  usePageMeta({ title: `${a.title.length > 45 ? a.title.split(': ')[0] : a.title} | TierraTrace Help`, description: a.intro, path: `/help/${a.slug}` });
   const cat = HELP_CATEGORIES.find((c) => c.id === a.category);
   const related = a.related.map((s) => HELP_BY_SLUG[s]).filter(Boolean);
 

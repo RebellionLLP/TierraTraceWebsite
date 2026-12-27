@@ -11,7 +11,7 @@ const LEAD =
 
 // Content follows docs/prd/web-verify.md (§1–3, §12.1, §12.7, §12.8).
 export default function VerifyPage() {
-  usePageMeta({ title: 'TierraTrace Verify — Supplier & product verification', description: LEAD, path: '/platform/verify' });
+  usePageMeta({ title: 'QR Code Product Verification | TierraTrace Verify', description: 'Scan the QR code on a product to open its passport and check that the published record has not changed. No account needed.', path: '/platform/verify' });
   return (
     <>
       <ProductHero

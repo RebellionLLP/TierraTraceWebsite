@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter, HashRouter } from 'react-router-dom';
 import '@fontsource/anton/latin-400.css';
 import '@fontsource/be-vietnam-pro/latin-400.css';
 import '@fontsource/be-vietnam-pro/latin-500.css';
@@ -11,11 +11,20 @@ import './index.css';
 import './styles/motion.css';
 import App from './App';
 
-// HashRouter keeps every page reachable from a single file (preview/index.html) and on any static host.
-createRoot(document.getElementById('root')!).render(
+// Real addresses on the website; the one-file preview (preview/index.html) has no server, so it keeps `#/`.
+const Router = import.meta.env.MODE === 'singlefile' ? HashRouter : BrowserRouter;
+const root = document.getElementById('root')!;
+const app = (
   <StrictMode>
-    <HashRouter>
+    <Router>
       <App />
-    </HashRouter>
-  </StrictMode>,
+    </Router>
+  </StrictMode>
 );
+
+// The build stores the page's HTML in #root. Take it over only when it is this exact page: the 404 file is
+// served for any unknown address, and `?category=` changes what the support form shows first.
+const path = window.location.pathname.replace(/(.)\/$/, '$1');
+const sameHtml = root.dataset.path === path && !new URLSearchParams(window.location.search).has('category');
+if (sameHtml) hydrateRoot(root, app);
+else createRoot(root).render(app);

@@ -23,7 +23,7 @@ const valid = (c: string | null) => (c && SUPPORT_CATEGORIES.some((x) => x.id ==
 
 export default function SupportPage() {
   usePageMeta({
-    title: 'TierraTrace Support | Product and Technical Assistance',
+    title: 'Product & Technical Support | TierraTrace',
     description: 'Get assistance with TierraTrace, explore product resources, or contact our team for technical and implementation support.',
     path: '/support',
   });

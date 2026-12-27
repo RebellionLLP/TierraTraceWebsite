@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>TierraTrace — Digital Product Passports &amp; Traceability</title>
-    <meta name="description" content="Issue ESPR-ready Digital Product Passports composed from your own records — every field sourced, every version signed and anchored." />
+    <script>
+      // Addresses used to start with "#/". Old links and printed QR codes still do, and only the browser sees that part.
+      // The first character after the slash must be a letter, so "#//other-site" cannot send a visitor elsewhere.
+      (function (m) { if (m) location.replace(m[1]); })(/^#(\/[a-z].*)$/i.exec(location.hash));
+    </script>
+    <title>Digital Product Passports &amp; Traceability | TierraTrace</title>
+    <meta name="description" content="Issue ESPR-ready Digital Product Passports composed from your own records — every field sourced and every version signed." />
     <meta name="theme-color" content="#31c35a" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -19,12 +24,24 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "TierraTrace",
-        "url": "https://www.tierratrace.in/",
-        "logo": "https://www.tierratrace.in/apple-touch-icon.png",
-        "email": "info@rebellionllp.com",
-        "parentOrganization": { "@type": "Organization", "name": "Rebellion LLP", "url": "https://rebellionllp.com" }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.tierratrace.in/#organization",
+            "name": "TierraTrace",
+            "url": "https://www.tierratrace.in/",
+            "logo": "https://www.tierratrace.in/apple-touch-icon.png",
+            "email": "info@rebellionllp.com",
+            "parentOrganization": { "@type": "Organization", "@id": "https://rebellionllp.com/#organization", "name": "Rebellion LLP", "url": "https://rebellionllp.com" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.tierratrace.in/#website",
+            "name": "TierraTrace",
+            "url": "https://www.tierratrace.in/",
+            "publisher": { "@id": "https://www.tierratrace.in/#organization" }
+          }
+        ]
       }
     </script>
   </head>

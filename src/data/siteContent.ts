@@ -3,29 +3,39 @@ import chipLogistics from '../assets/sections/chip-logistics.webp';
 import chipAgriculture from '../assets/sections/chip-agriculture.webp';
 import chipElectronics from '../assets/sections/chip-electronics.webp';
 import missionLandscape from '../assets/sections/mission-landscape.webp';
+import missionLandscapeSmall from '../assets/sections/mission-landscape-small.webp';
 import solutionPassport from '../assets/sections/solution-passport.webp';
 import insightLogistics from '../assets/sections/insight-logistics.webp';
+import insightLogisticsSmall from '../assets/sections/insight-logistics-small.webp';
 import studioFactory from '../assets/sections/studio-factory.webp';
 import trustPort from '../assets/sections/trust-port.webp';
 import insightTextile from '../assets/sections/insight-textile.webp';
 import insightSeedling from '../assets/sections/insight-seedling.webp';
 import insightAgriculture from '../assets/sections/insight-agriculture.webp';
 import indTextiles from '../assets/industries/textiles-apparel.webp';
+import indTextilesSmall from '../assets/industries/textiles-apparel-small.webp';
 import indAutomotive from '../assets/industries/automotive-supply-chain.webp';
+import indAutomotiveSmall from '../assets/industries/automotive-supply-chain-small.webp';
 import indBattery from '../assets/industries/battery-manufacturing.webp';
+import indBatterySmall from '../assets/industries/battery-manufacturing-small.webp';
 import indElectronics from '../assets/industries/electronics-semiconductors.webp';
+import indElectronicsSmall from '../assets/industries/electronics-semiconductors-small.webp';
 import indCoffee from '../assets/industries/coffee-provenance.webp';
+import indCoffeeSmall from '../assets/industries/coffee-provenance-small.webp';
 import indConsumer from '../assets/industries/consumer-goods.webp';
+import indConsumerSmall from '../assets/industries/consumer-goods-small.webp';
 import ctaEarth from '../assets/sections/cta-earth.webp';
 import footerWordmark from '../assets/sections/footer-wordmark.webp';
 import atlasHeroBg from '../assets/atlas/atlas-hero.avif';
+import atlasHeroSmall from '../assets/atlas/atlas-hero-small.avif';
 
 /**
  * Copy, links and imagery for the homepage sections below the hero, the footer and the closing CTA.
  * Link targets follow SmartLink: a bare id scrolls to that home section, "/path" routes, null = not live yet.
  */
 
-export type Img = { src: string; alt: string };
+/** `srcSet` lists a smaller copy for phones next to the full photo. */
+export type Img = { src: string; alt: string; srcSet?: string };
 export type NavItem = { label: string; to: string | null };
 
 export const ABOUT = {
@@ -55,7 +65,7 @@ export const MISSION = {
   headline: 'We aim to build more transparent and sustainable supply chains.',
   body: 'At Rebellion LLP, we build TierraTrace — a unified platform for digital product passports, traceability and sustainability intelligence. Our mission is to help businesses create more transparent, resilient and sustainable supply chains for a better future.',
   cta: { label: 'Learn More', to: 'solutions' },
-  image: { src: missionLandscape, alt: 'Wind turbines across rolling green fields at sunset' } satisfies Img,
+  image: { src: missionLandscape, srcSet: `${missionLandscapeSmall} 900w, ${missionLandscape} 1649w`, alt: 'Wind turbines across rolling green fields at sunset' } satisfies Img,
 };
 
 export type Solution = { id: string; title: string; body: string; to: string; image: Img };
@@ -79,14 +89,14 @@ export const SOLUTIONS = {
       title: 'End-to-End Traceability',
       body: 'Connect product and material journeys across suppliers, manufacturing, distribution and downstream stakeholders.',
       to: '/platform/trace',
-      image: { src: insightLogistics, alt: 'A container ship at sea' },
+      image: { src: insightLogistics, srcSet: `${insightLogisticsSmall} 640w, ${insightLogistics} 900w`, alt: 'A container ship at sea' },
     },
     {
       id: 'atlas',
       title: 'TierraTrace Atlas',
       body: 'Combine satellite imagery, LiDAR and spatial analysis to understand land-use change, verify plot boundaries and assess environmental risk.',
       to: '/platform/atlas',
-      image: { src: atlasHeroBg, alt: 'Satellite view of dense forest transitioning into agricultural plots' },
+      image: { src: atlasHeroBg, srcSet: `${atlasHeroSmall} 900w, ${atlasHeroBg} 1920w`, alt: 'Satellite view of dense forest transitioning into agricultural plots' },
     },
     {
       id: 'studio',
@@ -131,7 +141,7 @@ export const APPROACH = {
       subtitle: 'From fibre to finished garment.',
       description:
         'Connect material origins, manufacturing stages, supplier records, and product-level information to improve supply-chain visibility across textile and apparel operations.',
-      image: { src: indTextiles, alt: 'Fabric being woven on an industrial loom' },
+      image: { src: indTextiles, srcSet: `${indTextilesSmall} 720w, ${indTextiles} 1024w`, alt: 'Fabric being woven on an industrial loom' },
       focus: '50% 55%',
       ctaLabel: 'Textile traceability',
       ctaHref: '/industries/textiles',
@@ -144,7 +154,7 @@ export const APPROACH = {
       subtitle: 'From component suppliers to OEMs.',
       description:
         'Connect component identity, material provenance, manufacturing events, and quality evidence across automotive suppliers and original equipment manufacturers.',
-      image: { src: indAutomotive, alt: 'Cars moving along a vehicle assembly line' },
+      image: { src: indAutomotive, srcSet: `${indAutomotiveSmall} 720w, ${indAutomotive} 1600w`, alt: 'Cars moving along a vehicle assembly line' },
       focus: '50% 60%',
     },
     {
@@ -155,7 +165,7 @@ export const APPROACH = {
       subtitle: 'Trace materials through the battery lifecycle.',
       description:
         'Structure product and material information across battery manufacturing, supplier relationships, production records, and lifecycle documentation.',
-      image: { src: indBattery, alt: 'Pouch-cell forming and electrode punching machines on a battery production line' },
+      image: { src: indBattery, srcSet: `${indBatterySmall} 720w, ${indBattery} 1600w`, alt: 'Pouch-cell forming and electrode punching machines on a battery production line' },
       focus: '40% 60%',
       ctaLabel: 'Battery passports',
       ctaHref: '/industries/batteries',
@@ -168,7 +178,7 @@ export const APPROACH = {
       subtitle: 'Product identity for complex supply chains.',
       description:
         'Connect component information, manufacturing records, supplier data, and product documentation across electronics and semiconductor supply chains.',
-      image: { src: indElectronics, alt: 'Close-up of a processor on a populated circuit board' },
+      image: { src: indElectronics, srcSet: `${indElectronicsSmall} 720w, ${indElectronics} 1024w`, alt: 'Close-up of a processor on a populated circuit board' },
       focus: '50% 50%',
     },
     {
@@ -179,7 +189,7 @@ export const APPROACH = {
       subtitle: 'From origin to market.',
       description:
         'Connect geographic origin, producer information, sourcing records, processing events, and product identity to make provenance information more accessible across agricultural supply chains.',
-      image: { src: indCoffee, alt: 'Hands harvesting ripe coffee cherries' },
+      image: { src: indCoffee, srcSet: `${indCoffeeSmall} 720w, ${indCoffee} 1024w`, alt: 'Hands harvesting ripe coffee cherries' },
       focus: '50% 45%',
       ctaLabel: 'Coffee and EUDR',
       ctaHref: '/industries/coffee',
@@ -192,7 +202,7 @@ export const APPROACH = {
       subtitle: 'Product information across every journey.',
       description:
         'Bring product identity, sourcing information, manufacturing records, and relevant sustainability data together across consumer-goods supply chains.',
-      image: { src: indConsumer, alt: 'Quality checks on bottles at the end of a bottling line' },
+      image: { src: indConsumer, srcSet: `${indConsumerSmall} 720w, ${indConsumer} 1024w`, alt: 'Quality checks on bottles at the end of a bottling line' },
       focus: '50% 60%',
     },
   ] satisfies Industry[],

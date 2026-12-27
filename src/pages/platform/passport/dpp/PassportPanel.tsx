@@ -47,7 +47,7 @@ export function PassportPanel({
             <MapPin className="h-3.5 w-3.5" aria-hidden /> {p.origin}
           </p>
         </div>
-        <img className="dp-panel-thumb" src={DPP_ASSETS.tee.src} alt="" width={64} height={64} />
+        <img className="dp-panel-thumb" src={DPP_ASSETS.tee.thumb} alt="" width={64} height={64} />
       </div>
 
       {interactive ? (

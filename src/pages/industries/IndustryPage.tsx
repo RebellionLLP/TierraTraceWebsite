@@ -59,7 +59,13 @@ function Industry({ p }: { p: IndustryPageContent }) {
               ))}
             </ul>
           </div>
-          <img src={p.image.src} alt={p.image.alt} className="aspect-[4/3] w-full rounded-[28px] object-cover" fetchPriority="high" />
+          <img
+            src={p.image.src}
+            srcSet={p.image.srcSet}
+            sizes="(max-width: 767px) 360px, 560px"
+            alt={p.image.alt}
+            className="aspect-[4/3] w-full rounded-[28px] object-cover"
+          />
         </Container>
       </section>
 

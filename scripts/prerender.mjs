@@ -55,7 +55,18 @@ function head(p, meta) {
   return tags.map((t) => `    ${t}\n`).join('');
 }
 
+// The browser finds these fonts only after the stylesheet, which delays the text and makes it jump.
+const assets = fs.readdirSync(path.join(dist, 'assets'));
+const fonts = [400, 600, 700].map((w) => {
+  const file = assets.find((f) => f.startsWith(`be-vietnam-pro-latin-${w}-normal-`) && f.endsWith('.woff2'));
+  if (!file) throw new Error(`font file for weight ${w} not found`);
+  return `    <link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />\n`;
+});
+
 const bare = template
+  // Each page is already complete HTML, so its text and main picture load before the script.
+  .replace('<script type="module"', '<script type="module" fetchpriority="low"')
+  .replace(/(?=\s*<link rel="stylesheet")/, () => `\n${fonts.join('').trimEnd()}`)
   .replace(/\s*<title>[\s\S]*?<\/title>/, '')
   .replace(/\s*<meta name="description"[^>]*>/, '')
   .replace(/\s*<meta property="og:(?:type|title|description|url|image)"[^>]*>/g, '');

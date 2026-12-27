@@ -26,5 +26,17 @@ const app = (
 // served for any unknown address, and `?category=` changes what the support form shows first.
 const path = window.location.pathname.replace(/(.)\/$/, '$1');
 const sameHtml = root.dataset.path === path && !new URLSearchParams(window.location.search).has('category');
-if (sameHtml) hydrateRoot(root, app);
-else createRoot(root).render(app);
+if (sameHtml) {
+  // Starting the app takes long enough on a phone to hold back the first picture, and the HTML is already
+  // complete, so wait until the browser has drawn it. The timer covers hidden tabs, which draw nothing.
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    hydrateRoot(root, app);
+  };
+  setTimeout(start, 1500);
+  new PerformanceObserver((list) => {
+    if (list.getEntriesByName('first-contentful-paint').length) setTimeout(start);
+  }).observe({ type: 'paint', buffered: true });
+} else createRoot(root).render(app);

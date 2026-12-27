@@ -1,6 +1,6 @@
 import { BadgeCheck, FileCheck2, GitBranch, QrCode, ScanSearch, Truck } from 'lucide-react';
 import type { Feature } from '../components/product';
-import { APPROACH } from './siteContent';
+import { APPROACH, type Img } from './siteContent';
 
 /**
  * Copy for /industries/<slug>. Every legal statement links to an official EU page or the Official Journal,
@@ -18,7 +18,7 @@ export type IndustryPageContent = {
   h1: [string, string];
   lead: string;
   proof: string[];
-  image: { src: string; alt: string };
+  image: Img;
   records: { title: string; accent: string; lead: string; head: [string, string, string]; rows: [string, string, string][] };
   rules: { title: string; accent: string; points: { title: string; text: string; sources: Source[] }[] };
   features: Feature[];
@@ -27,7 +27,7 @@ export type IndustryPageContent = {
   related: { label: string; to: string }[];
 };
 
-const image = (id: string) => APPROACH.industries.find((i) => i.id === id)!.image;
+const image = (id: string): Img => APPROACH.industries.find((i) => i.id === id)!.image;
 
 const EC_TEXTILES = {
   label: 'European Commission: textile apparel passports',

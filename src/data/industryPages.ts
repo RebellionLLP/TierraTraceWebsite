@@ -132,6 +132,10 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
         a: 'EU law does not require one for textiles yet. A buyer can still ask for traceability data in its own contract, so read your supplier terms.',
       },
       {
+        q: 'What product passport software can an Indian textile exporter use?',
+        a: 'You can choose a passport platform, a service from a testing company, or a larger product-data system. Ask each one to show a real lot traced from yarn to shipment, how your subcontractors enter data, and how you take your records out if you leave. TierraTrace is a passport and traceability platform built in Tamil Nadu. It is in testing, and you can ask for a pilot.',
+      },
+      {
         q: 'Should I wait for the final rules?',
         a: 'Wait before you fix a passport layout. Lot numbers, supplier names and certificates are useful whatever the final list says, so start with those.',
       },

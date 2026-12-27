@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { prerenderToNodeStream } from 'react-dom/static';
+import { prerender } from 'react-dom/static';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 import { ACTIVE_CATEGORIES, PUBLISHED, articlePath } from './data/insights';
@@ -38,7 +38,7 @@ export const PAGES: { path: string; lastmod?: string }[] = [
 
 /** Waits for the page's lazy code, then returns its complete HTML and metadata. */
 export async function render(path: string) {
-  const { prelude } = await prerenderToNodeStream(
+  const { prelude } = await prerender(
     <StrictMode>
       <StaticRouter location={path}>
         <App />
@@ -47,7 +47,5 @@ export async function render(path: string) {
     // Keep the page body in place. By default React moves large sections to the end and needs a script to put them back.
     { progressiveChunkSize: Number.MAX_SAFE_INTEGER },
   );
-  let html = '';
-  for await (const chunk of prelude) html += chunk;
-  return { html, meta: takePageMeta() };
+  return { html: await new Response(prelude).text(), meta: takePageMeta() };
 }

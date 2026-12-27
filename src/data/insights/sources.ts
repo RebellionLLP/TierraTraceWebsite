@@ -54,6 +54,15 @@ export const SOURCES: Source[] = [
     lastVerified: V,
   },
   {
+    id: 'eudr-2026',
+    title: 'Commission Delegated Regulation (EU) 2026/2102 amending Regulation (EU) 2023/1115 as regards the list of relevant commodities and relevant products',
+    publisher: 'European Commission · Official Journal of the EU',
+    url: 'https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj',
+    type: 'delegated-act',
+    publishedAt: '2026-09-17',
+    lastVerified: '2026-12-27',
+  },
+  {
     id: 'csrd',
     title: 'Directive (EU) 2022/2464 as regards corporate sustainability reporting (CSRD)',
     publisher: 'European Parliament and Council · Official Journal of the EU',
@@ -96,7 +105,7 @@ export const SOURCES: Source[] = [
     url: 'https://eur-lex.europa.eu/eli/reg_del/2026/1563/oj',
     type: 'delegated-act',
     publishedAt: '2026-09-21',
-    lastVerified: V,
+    lastVerified: '2026-12-27',
   },
   {
     id: 'efrag-esrs',

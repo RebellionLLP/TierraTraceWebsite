@@ -107,7 +107,7 @@ export function PrimaryButton({ children, to = 'pilot' }: { children: ReactNode;
   return (
     <SmartLink
       target={to}
-      className="tt-press group inline-flex h-14 items-center gap-2 rounded-full bg-tt-green px-7 text-[17px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(49,195,90,0.6)] hover:bg-tt-green-600"
+      className="tt-press group inline-flex h-14 items-center gap-2 rounded-full bg-tt-green-ink px-7 text-[17px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(23,128,58,0.6)] hover:bg-[#126a2f]"
     >
       {children}
       <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden />

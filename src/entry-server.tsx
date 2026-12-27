@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { prerender } from 'react-dom/static';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
+import { INDUSTRY_PAGES } from './data/industryPages';
 import { ACTIVE_CATEGORIES, PUBLISHED, articlePath } from './data/insights';
 import { DOCS } from './data/support/docs';
 import { HELP_ARTICLES } from './data/support/help';
@@ -30,6 +31,7 @@ export const PAGES: { path: string; lastmod?: string }[] = [
     '/credits',
     '/newsroom',
   ].map((path) => ({ path })),
+  ...INDUSTRY_PAGES.map((p) => ({ path: `/industries/${p.slug}`, lastmod: p.updated })),
   ...ACTIVE_CATEGORIES.map((c) => ({ path: `/insights/${c.id}` })),
   ...PUBLISHED.map((a) => ({ path: articlePath(a), lastmod: a.updatedAt ?? a.publishedAt })),
   ...HELP_ARTICLES.map((a) => ({ path: `/help/${a.slug}`, lastmod: a.updated })),

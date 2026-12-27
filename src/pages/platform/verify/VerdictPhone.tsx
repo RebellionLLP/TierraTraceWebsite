@@ -9,14 +9,14 @@ import { Segmented } from '../../../components/product';
 const VERDICTS = {
   verified: {
     label: 'Verified',
-    tone: 'bg-tt-green text-white',
+    tone: 'bg-tt-green-ink text-white',
     icon: ShieldCheck,
     line: 'Verified',
     sub: 'Checked just now · 8 of 8 checks passed',
   },
   notices: {
     label: 'With notices',
-    tone: 'bg-tt-green text-white',
+    tone: 'bg-tt-green-ink text-white',
     icon: ShieldCheck,
     line: 'Verified, with 1 notice',
     sub: 'Certificate GOTS C-8812 expires in 14 days',
@@ -59,7 +59,7 @@ export function VerdictPhone() {
             <div className={`mx-3 mt-3 rounded-2xl px-4 py-4 ${d.tone}`} role="status">
               <d.icon className="h-6 w-6" aria-hidden />
               <p className="mt-2 text-[18px] font-bold leading-tight">{d.line}</p>
-              <p className="mt-1 text-[12px] opacity-85">{d.sub}</p>
+              <p className="mt-1 text-[12px] text-white">{d.sub}</p>
             </div>
 
             {v === 'recalled' && (

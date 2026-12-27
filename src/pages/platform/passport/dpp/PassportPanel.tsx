@@ -81,11 +81,9 @@ export function PassportPanel({
         </div>
       )}
 
-      <dl
-        key={tab.id}
-        className="dp-rows"
-        {...(interactive ? { role: 'tabpanel', id: `${uid}-panel`, 'aria-labelledby': `${uid}-tab-${tab.id}` } : {})}
-      >
+      {/* The tabpanel role sits on a wrapper: on the <dl> itself it would hide the term/value pairs. */}
+      <div {...(interactive ? { role: 'tabpanel', id: `${uid}-panel`, 'aria-labelledby': `${uid}-tab-${tab.id}` } : {})}>
+      <dl key={tab.id} className="dp-rows">
         {tab.rows.map((r) => (
           <div key={r.label} className="dp-row">
             <dt>{r.label}</dt>
@@ -97,6 +95,7 @@ export function PassportPanel({
           </div>
         ))}
       </dl>
+      </div>
       <p className="dp-panel-foot">Sample data · {p.id}</p>
     </div>
   );

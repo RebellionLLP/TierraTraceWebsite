@@ -133,6 +133,8 @@ export const APPROACH = {
         'Connect material origins, manufacturing stages, supplier records, and product-level information to improve supply-chain visibility across textile and apparel operations.',
       image: { src: indTextiles, alt: 'Fabric being woven on an industrial loom' },
       focus: '50% 55%',
+      ctaLabel: 'Textile traceability',
+      ctaHref: '/industries/textiles',
     },
     {
       id: 'automotive',
@@ -177,6 +179,8 @@ export const APPROACH = {
         'Connect geographic origin, producer information, sourcing records, processing events, and product identity to make provenance information more accessible across agricultural supply chains.',
       image: { src: indCoffee, alt: 'Hands harvesting ripe coffee cherries' },
       focus: '50% 45%',
+      ctaLabel: 'Coffee and EUDR',
+      ctaHref: '/industries/coffee',
     },
     {
       id: 'consumer-goods',
@@ -277,7 +281,9 @@ export const FOOTER = {
         { label: 'End-to-End Traceability', to: '/platform/trace' },
         { label: 'TierraTrace Atlas', to: '/platform/atlas' },
         { label: 'TierraTrace Studio', to: '/platform/studio' },
-        { label: 'Industries', to: 'industries' },
+        { label: 'Textiles & Apparel', to: '/industries/textiles' },
+        { label: 'Coffee & EUDR', to: '/industries/coffee' },
+        { label: 'All industries', to: 'industries' },
       ],
     },
     {

@@ -24,6 +24,7 @@ const DocsPage = lazy(() => import('./pages/support/DocsPage'));
 const LegalPage = lazy(() => import('./pages/support/LegalPage'));
 const CreditsPage = lazy(() => import('./pages/CreditsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const IndustryPage = lazy(() => import('./pages/industries/IndustryPage'));
 const NewsroomPage = lazy(() => import('./pages/NewsroomPage'));
 
 export default function App() {
@@ -56,6 +57,7 @@ export default function App() {
             <Route path="/platform/verify" element={<VerifyPage />} />
             <Route path="/platform/insights" element={<InsightsPage />} />
             <Route path="/platform/connect" element={<ConnectPage />} />
+            <Route path="/industries/:slug" element={<IndustryPage />} />
             <Route path="/insights" element={<InsightsIndexPage />} />
             <Route path="/insights/:slug" element={<InsightPostPage />} />
             <Route path="/insights/:category/:article" element={<InsightArticlePage />} />

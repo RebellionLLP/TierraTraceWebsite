@@ -65,7 +65,7 @@ export function CTA() {
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <Link
                   to="/contact?s=pilot"
-                  className="tt-press inline-flex h-14 items-center gap-2 rounded-full bg-tt-green px-7 text-[17px] font-semibold text-white hover:bg-tt-green-600"
+                  className="tt-press inline-flex h-14 items-center gap-2 rounded-full bg-tt-green-ink px-7 text-[17px] font-semibold text-white hover:bg-[#126a2f]"
                 >
                   Request Pilot <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>

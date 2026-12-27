@@ -4,6 +4,7 @@ import { CTA, MorePlatform } from '../../../components/Closing';
 import { VerdictPhone } from './VerdictPhone';
 import { Pipeline } from './Pipeline';
 import { Surfaces } from './Surfaces';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 const LEAD =
@@ -50,6 +51,7 @@ export default function VerifyPage() {
           { icon: Webhook, title: 'Verification APIs', body: 'Public, partner and webhook APIs through the TierraTrace gateway — the same engine, the same verdicts.' },
         ]}
       />
+      <RelatedReading page="verify" />
       <MorePlatform current="verify" />
       <CTA />
     </>

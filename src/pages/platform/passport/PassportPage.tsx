@@ -1,6 +1,7 @@
 import { DppHero } from './dpp/DppHero';
 import { DppConnects, DppCta, DppDemo, DppJourneys } from './dpp/DppSections';
 import { HowItWorks } from './dpp/HowItWorks';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 import '../../home/sections/sections.css';
 import './dpp/dpp.css';
@@ -20,6 +21,7 @@ export default function PassportPage() {
       <HowItWorks />
       <DppDemo />
       <DppJourneys />
+      <RelatedReading page="passport" />
       <DppCta />
     </div>
   );

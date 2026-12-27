@@ -1,4 +1,4 @@
-// Runs after both Vite builds. Writes one complete HTML file per page, plus 404.html and sitemap.xml, then
+// Runs after both Vite builds. Writes one complete HTML file per page, plus 404.html, sitemap.xml and llms.txt, then
 // checks the result: the build fails on a missing or repeated title, a wrong number of H1s or a dead link.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -104,6 +104,18 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed
     .map(({ path: p, lastmod }) => `  <url><loc>${pageUrl(p)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`)
     .join('\n')}\n</urlset>\n`,
+);
+
+// A plain list of the pages for AI assistants that read it (llmstxt.org). Google does not use it.
+const group = { platform: 'Products', industries: 'Industries', insights: 'Rules and guides', help: 'Help', docs: 'Documentation' };
+const line = ({ path: p }) => `- [${nameOf(rendered.get(p).meta.title)}](${pageUrl(p)}): ${rendered.get(p).meta.description}`;
+fs.writeFileSync(
+  path.join(dist, 'llms.txt'),
+  `# TierraTrace\n\n> ${rendered.get('/').meta.description}\n\nTierraTrace is made by Rebellion LLP in Tamil Nadu, India. It is built and in testing. It is a different product from TerraTrace.\n` +
+    Object.entries(group)
+      .map(([dir, name]) => `\n## ${name}\n\n${listed.filter((x) => x.path.split('/')[1] === dir).map(line).join('\n')}\n`)
+      .join('') +
+    `\n## Contact\n\n${line({ path: '/contact' })}\n`,
 );
 
 if (errors.length) {

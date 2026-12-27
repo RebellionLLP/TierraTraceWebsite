@@ -166,6 +166,21 @@ function ArticleView({ a }: { a: Article }) {
           )}
         </section>
 
+        {a.next && (
+          <nav className="ins-refs" aria-labelledby="next">
+            <h2 id="next">Put it into practice</h2>
+            <ul className="mt-4 space-y-3 text-[16px]">
+              {a.next.map((n) => (
+                <li key={n.to}>
+                  <Link to={n.to} className="inline-flex items-center gap-1.5 font-semibold text-tt-green-ink hover:underline">
+                    {n.label} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         <section className="ins-refs" aria-labelledby="refs">
           <h2 id="refs">Sources and references</h2>
           <ol>

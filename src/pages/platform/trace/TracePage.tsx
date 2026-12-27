@@ -3,6 +3,7 @@ import { RecallSection } from './RecallSection';
 import { EvidencePanel } from './EvidencePanel';
 import { Features } from './Features';
 import { CTA } from '../../../components/Closing';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 export default function TracePage() {
@@ -17,6 +18,7 @@ export default function TracePage() {
       <RecallSection />
       <EvidencePanel />
       <Features />
+      <RelatedReading page="trace" />
       <CTA />
     </>
   );

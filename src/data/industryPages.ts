@@ -52,6 +52,10 @@ const EC_BATTERY = {
   label: 'European Commission: battery passport',
   url: 'https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/batteries_en',
 };
+const EC_BATTERY_FAQ = {
+  label: 'European Commission: battery passport questions',
+  url: 'https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en',
+};
 
 export const INDUSTRY_PAGES: IndustryPageContent[] = [
   {
@@ -151,6 +155,8 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
     related: [
       { label: 'Digital Product Passport software', to: '/platform/passport' },
       { label: 'EU passport policy in 2026', to: '/insights/digital-product-passports/eu-digital-product-passport-policy-2026' },
+      { label: 'Who registers a passport when the factory is outside the EU', to: '/insights/digital-product-passports/eu-passport-registry-manufacturers-outside-eu' },
+      { label: 'Batch and supply chain traceability software', to: '/platform/trace' },
       { label: 'How to design lot-level traceability', to: '/insights/supply-chain-traceability/designing-lot-level-traceability' },
     ],
   },
@@ -262,6 +268,8 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
     ],
     related: [
       { label: 'Batch and supply chain traceability software', to: '/platform/trace' },
+      { label: 'Plot mapping and boundaries with Atlas', to: '/platform/atlas' },
+      { label: 'How to design lot-level traceability', to: '/insights/supply-chain-traceability/designing-lot-level-traceability' },
       { label: 'EU supply chain rules: dates and changes', to: '/insights/compliance-readiness/compliance-readiness-in-force-and-upcoming' },
       { label: 'Preparing supply chain data', to: '/help/preparing-supply-chain-data' },
     ],
@@ -311,6 +319,11 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
           sources: [{ ...BATTERY, label: 'Regulation (EU) 2023/1542, Article 77' }],
         },
         {
+          title: 'Some data is due later',
+          text: 'The Commission says carbon footprint, recycled content and due diligence information will not be required in February 2027. Those duties have their own dates.',
+          sources: [EC_BATTERY_FAQ],
+        },
+        {
           title: 'Some information is restricted',
           text: 'Anyone can read the basic model information. Detailed composition and dismantling data are for people with a legitimate interest, and test reports are for the authorities.',
           sources: [{ ...BATTERY, label: 'Regulation (EU) 2023/1542, Annex XIII' }],
@@ -346,7 +359,8 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
       },
       {
         q: 'What if we export finished batteries?',
-        a: 'Work out who places them on the EU market: your company or your importer. That company is responsible for keeping the passport accurate, complete and up to date. Take advice if the answer is unclear.',
+        a: 'Work out who places them on the EU market: your company or your importer. That company registers the passport and keeps it accurate, complete and up to date. It can authorise you in writing to create or update the passport, but it stays responsible.',
+        source: EC_BATTERY_FAQ,
       },
       {
         q: 'Where is the official list of data points?',
@@ -360,6 +374,7 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
     ],
     related: [
       { label: 'Digital Product Passport software', to: '/platform/passport' },
+      { label: 'Who registers a passport when the factory is outside the EU', to: '/insights/digital-product-passports/eu-passport-registry-manufacturers-outside-eu' },
       { label: 'Product carbon footprint', to: '/platform/carbon' },
       { label: 'EU passport policy in 2026', to: '/insights/digital-product-passports/eu-digital-product-passport-policy-2026' },
     ],

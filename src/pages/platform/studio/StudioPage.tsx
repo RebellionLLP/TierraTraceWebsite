@@ -1,4 +1,5 @@
 import { CTA } from '../../../components/Closing';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 import { StudioHero } from './StudioHero';
 import { StudioWorkspaceSection } from './StudioWorkspaceSection';
@@ -18,6 +19,7 @@ export default function StudioPage() {
       <StudioCapabilitiesSection />
       <StudioWorkspaceSection />
       <StudioAudiencesSection />
+      <RelatedReading page="studio" />
       <CTA />
     </>
   );

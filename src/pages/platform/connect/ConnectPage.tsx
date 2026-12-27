@@ -4,6 +4,7 @@ import { CTA, MorePlatform } from '../../../components/Closing';
 import { Marketplace } from './Marketplace';
 import { Pipeline } from './Pipeline';
 import { Infrastructure } from './Infrastructure';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 const LEAD =
@@ -50,6 +51,7 @@ export default function ConnectPage() {
           { icon: FileClock, title: 'Jobs & monitoring', body: 'Schedules, queues, live event monitoring and per-connector health — with the status bar to match.' },
         ]}
       />
+      <RelatedReading page="connect" />
       <MorePlatform current="connect" />
       <CTA />
     </>

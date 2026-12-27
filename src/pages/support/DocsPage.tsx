@@ -8,6 +8,9 @@ import { Blocks, headings, plainText } from './Blocks';
 import { NotFoundPanel } from './NotFoundPanel';
 import './support.css';
 
+/** The overview lives at /docs; /docs/overview only redirects there. */
+const docPath = (slug: string) => (slug === 'overview' ? '/docs' : `/docs/${slug}`);
+
 /** /docs and /docs/:slug — one layout: sidebar, article, and an on-this-page list on wide screens. */
 export default function DocsPage() {
   const { slug = 'overview' } = useParams<{ slug: string }>();
@@ -28,7 +31,7 @@ function DocView({ slug }: { slug: string }) {
   usePageMeta({
     title: slug === 'overview' ? 'Documentation | TierraTrace' : `${page.title} | TierraTrace Docs`,
     description: page.description,
-    path: slug === 'overview' ? '/docs' : `/docs/${slug}`,
+    path: docPath(slug),
   });
 
   // close the mobile drawer on Escape
@@ -67,7 +70,7 @@ function DocView({ slug }: { slug: string }) {
 
           <nav className="st-pager" aria-label="Previous and next pages">
             {prev ? (
-              <Link to={`/docs/${prev.slug}`} rel="prev">
+              <Link to={docPath(prev.slug)} rel="prev">
                 <small>
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Previous
                 </small>
@@ -77,7 +80,7 @@ function DocView({ slug }: { slug: string }) {
               <span />
             )}
             {next && (
-              <Link to={`/docs/${next.slug}`} rel="next" className="is-next">
+              <Link to={docPath(next.slug)} rel="next" className="is-next">
                 <small>
                   Next <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </small>
@@ -119,7 +122,7 @@ function DocsNav({ current, onNavigate }: { current: string; onNavigate: () => v
           <ul className="st-docs-list">
             {results.map((d) => (
               <li key={d.slug}>
-                <Link to={`/docs/${d.slug}`} onClick={onNavigate} aria-current={d.slug === current ? 'page' : undefined}>
+                <Link to={docPath(d.slug)} onClick={onNavigate} aria-current={d.slug === current ? 'page' : undefined}>
                   {d.title}
                   <small>{d.description}</small>
                 </Link>
@@ -134,7 +137,7 @@ function DocsNav({ current, onNavigate }: { current: string; onNavigate: () => v
             <ul className="st-docs-list">
               {DOCS.filter((d) => d.section === s.id).map((d) => (
                 <li key={d.slug}>
-                  <Link to={`/docs/${d.slug}`} onClick={onNavigate} aria-current={d.slug === current ? 'page' : undefined}>
+                  <Link to={docPath(d.slug)} onClick={onNavigate} aria-current={d.slug === current ? 'page' : undefined}>
                     {d.title}
                   </Link>
                 </li>

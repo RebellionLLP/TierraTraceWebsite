@@ -4,6 +4,7 @@ import { CTA, MorePlatform } from '../../../components/Closing';
 import { MetricBoard } from './MetricBoard';
 import { Dashboards } from './Dashboards';
 import { Reports } from './Reports';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 const LEAD =
@@ -43,6 +44,7 @@ export default function InsightsPage() {
           { icon: Share2, title: 'Save and share', body: 'Save analyses, share them with your team and export charts, data or a full dashboard PDF.' },
         ]}
       />
+      <RelatedReading page="insights" />
       <MorePlatform current="insights" />
       <CTA />
     </>

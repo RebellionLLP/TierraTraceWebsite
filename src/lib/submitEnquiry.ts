@@ -1,4 +1,5 @@
 import type { Enquiry, SubmitResult } from '../../api/_lib/validate';
+import { trackLead } from './analytics';
 import { FOOTER } from '../data/siteContent';
 
 /** Same-origin Vercel Function by default; override with VITE_SUPPORT_ENDPOINT (a URL, never a secret). */
@@ -22,7 +23,10 @@ export async function submitEnquiry(e: Enquiry): Promise<SubmitResult> {
       signal: controller.signal,
     });
     const body = (await res.json().catch(() => null)) as SubmitResult | null;
-    if (body && typeof body === 'object' && 'ok' in body) return body;
+    if (body && typeof body === 'object' && 'ok' in body) {
+      if (body.ok) trackLead(e.kind);
+      return body;
+    }
     return { ok: false, error: res.status === 404 || res.status === 503 ? 'unavailable' : 'failed' };
   } catch {
     return { ok: false, error: 'unavailable' };

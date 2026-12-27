@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Nav } from './components/layout/Nav';
 import { Footer } from './components/layout/Footer';
+import { ConsentBar } from './components/layout/ConsentBar';
 import { ScrollManager } from './components/layout/ScrollManager';
 import Home from './pages/home/Home';
 // Every other route loads on demand so the first visit doesn't download all product demos.
@@ -75,6 +76,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <ConsentBar />
     </div>
   );
 }

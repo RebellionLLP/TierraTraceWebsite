@@ -1,4 +1,5 @@
 import { useId, useState, type CSSProperties } from 'react';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 import { ArrowLeft, ArrowRight, ChevronDown, Database, FileSearch, FileX2, Globe, Sprout } from 'lucide-react';
 import atlasHeroBg from '../../../assets/atlas/atlas-hero.avif';
@@ -208,6 +209,7 @@ export default function AtlasPage() {
       <AtlasFeaturesSection />
       <AtlasCtaSection />
       <AtlasFaqSection />
+      <RelatedReading page="atlas" />
     </div>
   );
 }

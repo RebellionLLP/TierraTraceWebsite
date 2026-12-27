@@ -4,6 +4,7 @@ import { CTA, MorePlatform } from '../../../components/Closing';
 import { PcfCard } from './PcfCard';
 import { Lineage } from './Lineage';
 import { Trajectory } from './Trajectory';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 const LEAD =
@@ -54,6 +55,7 @@ export default function CarbonPage() {
           { icon: Users, title: 'Supplier scorecards', body: 'Run data campaigns, import supplier PCFs and score the value chain — with data coverage shown on every score.' },
         ]}
       />
+      <RelatedReading page="carbon" />
       <MorePlatform current="carbon" />
       <CTA />
     </>

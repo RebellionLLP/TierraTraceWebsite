@@ -32,7 +32,7 @@ export type LegalStatus =
   | 'amended'
   | 'voluntary-standard';
 
-export type Milestone = { date: string; label: string; status: 'past' | 'upcoming' };
+export type Milestone = { date: string; label: string };
 
 export type Regulation = {
   id: string;
@@ -93,6 +93,8 @@ export type Article = {
   /** TierraTrace analysis, kept apart from the factual sections */
   perspective: string;
   product?: { label: string; to: string };
+  /** industry and help pages for a reader who wants to act on this article */
+  next?: { label: string; to: string }[];
 };
 
 export type Category = {

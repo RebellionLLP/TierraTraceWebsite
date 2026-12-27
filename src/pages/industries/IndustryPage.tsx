@@ -127,7 +127,17 @@ function Industry({ p }: { p: IndustryPageContent }) {
 
       <section id="checklist" className="scroll-mt-28 py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-          <SectionHeading eyebrow="Free checklist" title={checklist.title} accent={checklist.accent} lead={checklist.lead} />
+          <div>
+            <SectionHeading eyebrow="Free checklist" title={checklist.title} accent={checklist.accent} lead={checklist.lead} />
+            <h3 className="mt-10 text-[20px] font-semibold leading-snug tracking-tight">Free one-order trace test</h3>
+            <p className="mt-2.5 text-[16px] leading-[1.65] text-tt-muted">
+              Choose one past order, and we follow it back through your own records and list the gaps. Contact us, and we agree
+              the scope with your company.
+            </p>
+            <Link to="/contact" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-tt-green-ink hover:underline">
+              Ask for a trace test <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+            </Link>
+          </div>
           <ul className="rounded-[24px] border border-tt-border bg-white p-6 sm:p-8">
             {checklist.items.map((x) => (
               <li key={x} className="flex gap-3 border-b border-tt-border py-4 text-[16px] leading-[1.55] first:pt-0 last:border-b-0 last:pb-0">

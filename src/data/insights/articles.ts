@@ -7,6 +7,7 @@ import type { Article } from './types';
  */
 const AUTHOR = 'TierraTrace Editorial Team';
 const V = '2026-10-21';
+const UPDATED = '2026-12-27';
 
 export const ARTICLES: Article[] = [
   /* ---------------------------------------------------------------- Digital Product Passports */
@@ -22,11 +23,12 @@ export const ARTICLES: Article[] = [
       'The Ecodesign for Sustainable Products Regulation (ESPR) has been in force since 18 July 2024. It is a framework: a passport becomes mandatory for a product group only when a delegated act for that group requires one.',
       'The regulation already fixes what any passport must do — a data carrier linked to a persistent unique product identifier, open and interoperable standards, and access rights by audience.',
       'The Batteries Regulation sets the first firm date: from 18 February 2027, LMT, industrial (over 2 kWh) and electric-vehicle batteries need a battery passport.',
-      'The 2025–2030 working plan names the next priorities — steel and aluminium, apparel, furniture, tyres and mattresses — but the timing of each delegated act is indicative until adopted.',
+      'The EU passport registry opened on 20 July 2026. The Commission’s indicative timeline puts the acts for textiles, tyres and aluminium in the second half of 2027.',
     ],
     author: AUTHOR,
     publishedAt: V,
-    lastVerified: V,
+    updatedAt: UPDATED,
+    lastVerified: UPDATED,
     tags: ['ESPR', 'Digital Product Passport', 'Batteries Regulation', 'EU policy'],
     body: [
       { t: 'h2', text: 'What is in force today' },
@@ -55,8 +57,8 @@ export const ARTICLES: Article[] = [
       },
       {
         t: 'p',
-        text: 'By 19 July 2026 the Commission was to set up a passport registry storing, at least, the unique identifiers — and, for products released for free circulation, the commodity code (Art. 13). The registry is a lookup of identifiers, not a central store of passport content: the regulation describes the passport itself as a decentralised system set up and managed by economic operators.',
-        cite: ['espr'],
+        text: 'The Commission opened the passport registry on 20 July 2026. It stores unique identifiers, registration data and, where relevant, the commodity code. It does not hold the passport itself, which stays with the company responsible or its service provider. Implementing Regulation (EU) 2026/1778 sets the rules for proving who you are and registering a passport.',
+        cite: ['dpp-registry', 'registry-act', 'espr'],
       },
       { t: 'h2', text: 'Which products come first' },
       {
@@ -65,16 +67,36 @@ export const ARTICLES: Article[] = [
         cite: ['espr-plan'],
       },
       {
+        t: 'p',
+        text: 'The Commission now publishes the dates it is working towards for adopting each act:',
+        cite: ['dpp-timeline'],
+      },
+      {
+        t: 'list',
+        items: [
+          'Iron and steel: fourth quarter of 2026.',
+          'Textiles, aluminium and tyres: third to fourth quarter of 2027.',
+          'Furniture: 2028.',
+          'Mattresses and ICT products: 2029.',
+        ],
+        cite: ['dpp-timeline'],
+      },
+      {
         t: 'note',
-        title: 'Indicative, not binding',
-        text: 'A working plan is a programme of work, not a legal obligation. Adoption years reported for individual delegated acts vary between secondary sources, so we do not cite them here. A passport obligation for a product group exists only from the application date set in its adopted delegated act.',
-        cite: ['espr-plan'],
+        title: 'Adoption is not the start date',
+        text: 'These dates are indicative, and they are for adopting the rules. The Commission says companies then get a transition period of at least 18 months. A passport is required for a product group only from the date set in its adopted act.',
+        cite: ['dpp-timeline'],
       },
       { t: 'h2', text: 'Batteries: the first fixed date' },
       {
         t: 'p',
         text: 'The Batteries Regulation, Regulation (EU) 2023/1542, sets its own passport. From 18 February 2027, each LMT battery, each industrial battery with a capacity above 2 kWh and each electric-vehicle battery placed on the market or put into service must have a “battery passport” (Art. 77). From the same date, all batteries must carry a QR code that gives access to the passport or, for other batteries, the required information (Art. 13(6)).',
         cite: ['battery'],
+      },
+      {
+        t: 'p',
+        text: 'Not every field is due on that date. The Commission says carbon footprint, recycled content and due diligence information will not be required in February 2027, because those duties have their own later dates.',
+        cite: ['battery-faq'],
       },
       { t: 'h2', text: 'A related obligation already applying: unsold goods' },
       {
@@ -102,6 +124,111 @@ export const ARTICLES: Article[] = [
     perspective:
       'Most of the work in a passport is not the QR code. It is knowing, for each product or batch, which records support each attribute and who can see them. TierraTrace Passport is built around that: structured product records linked to their sources, published through a data carrier. It can support the evidence and data work a delegated act will require; it does not by itself make a product compliant.',
     product: { label: 'TierraTrace Passport', to: '/platform/passport' },
+    next: [
+      { label: 'Textile passports: what exporters can prepare', to: '/industries/textiles' },
+      { label: 'Battery passports: records to prepare', to: '/industries/batteries' },
+    ],
+  },
+  {
+    slug: 'eu-passport-registry-manufacturers-outside-eu',
+    category: 'digital-product-passports',
+    status: 'published',
+    title: 'EU product passport registry: who registers when the factory is outside the EU',
+    seoTitle: 'EU Passport Registry for Non-EU Manufacturers | TierraTrace',
+    excerpt:
+      'The EU product passport registry is open. See who registers a passport, when a manufacturer outside the EU can, and what to agree with your importer.',
+    summary: [
+      'The company that places the product on the EU market registers the passport. If you sell to an EU importer, that is normally the importer.',
+      'A manufacturer in India or any other non-EU country can register when it is the responsible company itself, after proving its identity in the registry.',
+      'The registry holds identifiers and registration data. The passport and its product data stay with the responsible company or its service provider.',
+      'Batteries come first, on 18 February 2027. Textiles and most other products are waiting for their own rules.',
+    ],
+    author: AUTHOR,
+    publishedAt: UPDATED,
+    lastVerified: UPDATED,
+    tags: ['DPP registry', 'Digital Product Passport', 'Non-EU manufacturers', 'Importers', 'Batteries Regulation'],
+    body: [
+      { t: 'h2', text: 'Who registers the passport?' },
+      {
+        t: 'p',
+        text: 'The registry opened on 20 July 2026. For products covered by the EU’s ecodesign rules, a passport must be registered by a verified economic operator that places the product on the EU market or puts it into service. Batteries follow the same idea under their own regulation. What matters is who places the product on the market, not where the factory is.',
+        cite: ['registry-act', 'dpp-registry', 'battery-faq'],
+      },
+      { t: 'h2', text: 'Which of these is you?' },
+      {
+        t: 'list',
+        items: [
+          'You sell finished goods to an EU importer. The importer normally registers the passport. It will need your product data and identifiers to do so.',
+          'You place the goods on the EU market yourself. You are the responsible company, and you can register from outside the EU once the registry has verified you.',
+          'You make battery cells, modules or parts. Parts that will be built into a finished battery in the EU do not normally need their own passport. The company that completes the battery is responsible, and it will ask you for data.',
+          'You sell a product with a battery already installed, such as an e-bike. The passport belongs to the battery, and the EU importer of the product is normally responsible for it.',
+          'Your customer asks you to write the passport. For batteries, the responsible company can authorise you in writing to create or update it. That company still registers it and stays responsible for the data.',
+        ],
+        cite: ['registry-act', 'battery-faq'],
+      },
+      {
+        t: 'note',
+        title: 'Check who the importer is',
+        text: 'The rules for your product may also require a responsible company inside the EU. If you cannot say in one sentence which company places your product on the EU market, settle that with your buyer or an adviser first.',
+      },
+      { t: 'h2', text: 'How does a company outside the EU get verified?' },
+      {
+        t: 'p',
+        text: 'A company outside the EU proves its identity with a qualified electronic seal from a qualified trust service provider under EU law, or with an electronic attestation of attributes issued under Union law. A sole trader uses a qualified electronic signature or the same kind of attestation.',
+        cite: ['registry-act'],
+      },
+      {
+        t: 'p',
+        text: 'Verified status ends when the electronic identification expires, and after three years at the latest. After that, the company cannot register new passports or change registered data until it repeats the check. Ask a provider about cost and waiting time before you promise a date to a buyer.',
+        cite: ['registry-act'],
+      },
+      { t: 'h2', text: 'What does the registry store?' },
+      {
+        t: 'p',
+        text: 'It stores unique identifiers, registration data and high-level details for each product, not the full passport. The responsible company hosts the passport itself or uses a service provider. When you register, the registry checks the submitted data automatically and returns a unique registration identifier.',
+        cite: ['dpp-registry', 'registry-act'],
+      },
+      {
+        t: 'p',
+        text: 'A passport can be required for a model, a batch or a single item. The rules for each product say which. If you already give every batch its own number, you are ready for two of the three.',
+        cite: ['registry-act'],
+      },
+      { t: 'h2', text: 'When do you need to act?' },
+      {
+        t: 'list',
+        items: [
+          'Electric vehicle batteries, batteries for e-bikes and e-scooters, and industrial batteries above 2 kWh: the passport is mandatory from 18 February 2027.',
+          'Textiles, tyres and aluminium: the Commission expects to adopt the rules in the second half of 2027, followed by at least 18 months to prepare. These dates are indicative.',
+          'Other products: check whether an EU act for your product group asks for a passport. Without one, there is nothing to register.',
+        ],
+        cite: ['battery', 'dpp-timeline'],
+      },
+      { t: 'h2', text: 'What happens at EU customs?' },
+      {
+        t: 'p',
+        text: 'Batteries differ from other products here. A battery passport must be registered, but its registration identifier is not entered in the electronic customs declaration. For products under the ecodesign rules, it is. The Commission expects the automatic link between the registry and customs around 2029.',
+        cite: ['battery-faq', 'dpp-faq'],
+      },
+      {
+        t: 'checklist',
+        title: 'Agree these points with your EU buyer',
+        items: [
+          'Which company places the product on the EU market, by its legal name.',
+          'Who creates the passport, who hosts it and who corrects it later.',
+          'Who assigns the unique identifiers, and whether they are for a model, a batch or an item.',
+          'Which data you supply, in which format, and how long before shipment.',
+          'Which data is confidential and must not appear on the public part of the passport.',
+          'Whether you will both try the registry’s testing environment before the first real shipment.',
+        ],
+      },
+    ],
+    perspective:
+      'For most factories the registry is the small part of the job. The larger part is having a correct record for each batch when the importer asks. TierraTrace Passport builds the passport from your own product, batch and document records. Uploading identifiers to the EU registry is separate work, so raise it with us at the start of a pilot.',
+    product: { label: 'TierraTrace Passport', to: '/platform/passport' },
+    next: [
+      { label: 'Battery passports: records to prepare', to: '/industries/batteries' },
+      { label: 'Textile passports: what exporters can prepare', to: '/industries/textiles' },
+    ],
   },
 
   /* ---------------------------------------------------------------- Supply Chain Traceability */
@@ -192,6 +319,10 @@ export const ARTICLES: Article[] = [
     perspective:
       'TierraTrace Trace is designed around the failure points above: lots, transformations and quantities recorded as linked events, with gaps shown rather than hidden, so a flagged input can be followed to the batches and shipments it reached. How complete that picture is depends on the records partners provide.',
     product: { label: 'TierraTrace Trace', to: '/platform/trace' },
+    next: [
+      { label: 'Coffee: keep lots traceable for EU buyers', to: '/industries/coffee' },
+      { label: 'Textiles: link yarn, fabric and orders', to: '/industries/textiles' },
+    ],
   },
 
   /* ---------------------------------------------------------------- Sustainability Intelligence */
@@ -211,7 +342,8 @@ export const ARTICLES: Article[] = [
     ],
     author: AUTHOR,
     publishedAt: V,
-    lastVerified: V,
+    updatedAt: UPDATED,
+    lastVerified: UPDATED,
     tags: ['CSRD', 'ESRS', 'Assurance', 'Data governance', 'ISSB'],
     body: [
       { t: 'h2', text: 'What changed in 2025 and 2026' },
@@ -239,8 +371,8 @@ export const ARTICLES: Article[] = [
       { t: 'h2', text: 'Assurance has been delayed, not removed' },
       {
         t: 'p',
-        text: 'Statutory auditors carry out limited assurance of sustainability reporting under the Audit Directive. Omnibus I postponed the deadline for the Commission to adopt EU limited-assurance standards from 1 October 2026 to 1 July 2027, to allow time to develop them.',
-        cite: ['omnibus'],
+        text: 'Statutory auditors carry out limited assurance of sustainability reporting under the Audit Directive. Omnibus I postponed the deadline for the Commission to adopt EU limited-assurance standards from 1 October 2026 to 1 July 2027, to allow time to develop them. The Commission opened a targeted consultation on the standard on 12 November 2026. It closes on 18 January 2027.',
+        cite: ['omnibus', 'csrd-page'],
       },
       {
         t: 'p',
@@ -277,6 +409,10 @@ export const ARTICLES: Article[] = [
     perspective:
       'TierraTrace Studio is built for the reporting workflow: assembling disclosures against reporting frameworks and keeping each figure linked to the records behind it. What it can show is only as good as the records connected to it, and it does not replace the judgement of preparers or assurance providers.',
     product: { label: 'TierraTrace Studio', to: '/platform/studio' },
+    next: [
+      { label: 'Product carbon footprint software', to: '/platform/carbon' },
+      { label: 'Sustainability data in TierraTrace', to: '/docs/sustainability-data' },
+    ],
   },
 
   /* ---------------------------------------------------------------- Regulatory Intelligence */
@@ -296,7 +432,8 @@ export const ARTICLES: Article[] = [
     ],
     author: AUTHOR,
     publishedAt: V,
-    lastVerified: V,
+    updatedAt: UPDATED,
+    lastVerified: UPDATED,
     tags: ['EUDR', 'CSDDD', 'CSRD', 'Forced Labour Regulation', 'Batteries Regulation'],
     body: [
       { t: 'h2', text: 'Read the status before the summary' },
@@ -307,23 +444,23 @@ export const ARTICLES: Article[] = [
       { t: 'h2', text: 'Product rules with fixed dates' },
       {
         t: 'p',
-        text: 'EUDR. Regulation (EU) 2025/2650, published on 23 December 2025, moved the core obligations of the EU Deforestation Regulation to 30 December 2026, and to 30 June 2027 for micro and small operators established by 31 December 2024. It also required the Commission to present a simplification review by 30 April 2026.',
-        cite: ['eudr-2025'],
+        text: 'EUDR. Regulation (EU) 2025/2650, published on 23 December 2025, moved the core obligations of the EU Deforestation Regulation to 30 December 2026, and to 30 June 2027 for micro and small operators established by 31 December 2024. Smaller companies already covered by the EU Timber Regulation do not get the later date. Products added in 2026, such as instant coffee, follow on 30 December 2027. On 15 December 2026 the Commission confirmed the start and said its Information System is running.',
+        cite: ['eudr-2025', 'eudr-guide', 'eudr-2026', 'eudr-apply'],
       },
       {
         t: 'p',
-        text: 'Batteries. The battery passport applies from 18 February 2027 to LMT batteries, industrial batteries above 2 kWh and electric-vehicle batteries, and all batteries must carry a QR code from the same date.',
-        cite: ['battery'],
+        text: 'Batteries. The battery passport applies from 18 February 2027 to LMT batteries, industrial batteries above 2 kWh and electric-vehicle batteries, and all batteries must carry a QR code from the same date. Carbon footprint, recycled content and due diligence data have later dates of their own.',
+        cite: ['battery', 'battery-faq'],
       },
       {
         t: 'p',
-        text: 'Forced labour. Regulation (EU) 2024/3015 entered into force in December 2024 and applies from 14 December 2027, prohibiting products made with forced labour from being placed or made available on the EU market or exported.',
-        cite: ['forced-labour'],
+        text: 'Forced labour. Regulation (EU) 2024/3015 entered into force in December 2024 and applies from 14 December 2027, prohibiting products made with forced labour from being placed or made available on the EU market or exported. The Commission published guidelines and opened a single portal for companies on 30 June 2026.',
+        cite: ['forced-labour', 'forced-labour-portal'],
       },
       {
         t: 'p',
-        text: 'Ecodesign. The ESPR’s ban on destroying unsold apparel, clothing accessories and footwear has applied to large enterprises since 19 July 2026. Passport requirements depend on product-specific delegated acts.',
-        cite: ['espr'],
+        text: 'Ecodesign. The ESPR’s ban on destroying unsold apparel, clothing accessories and footwear has applied to large enterprises since 19 July 2026. Passport requirements depend on product-specific delegated acts. The passport registry has been open since 20 July 2026.',
+        cite: ['espr', 'dpp-registry'],
       },
       { t: 'h2', text: 'Corporate rules that have moved' },
       {
@@ -356,5 +493,10 @@ export const ARTICLES: Article[] = [
     perspective:
       'Dates move; the underlying evidence does not. TierraTrace Trace and Passport may support evidence collection and traceability workflows relevant to these requirements — origin, lots, transformations and documents in one record. Whether a company complies depends on its own obligations and on the legal assessment of its advisers.',
     product: { label: 'TierraTrace Trace', to: '/platform/trace' },
+    next: [
+      { label: 'Coffee and the deforestation regulation', to: '/industries/coffee' },
+      { label: 'Battery passports from 18 February 2027', to: '/industries/batteries' },
+      { label: 'Textile passports: the rules as they stand', to: '/industries/textiles' },
+    ],
   },
 ];

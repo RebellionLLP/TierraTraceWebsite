@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, CalendarCheck2, ChevronRight, Clock, ExternalLink, Search } from 'lucide-react';
 import {
@@ -122,6 +122,9 @@ export function Developments({ category, limit }: { category?: CategoryId; limit
 
 export function RegulationTracker({ category }: { category?: CategoryId }) {
   const regs = REGULATIONS.filter((r) => !category || r.categories.includes(category));
+  // The stored HTML uses each entry's check date; the browser then switches to the reader's own date.
+  const [now, setNow] = useState<string>();
+  useEffect(() => setNow(new Date().toISOString().slice(0, 10)), []);
   return (
     <div className="ins-regs">
       {regs.map((r) => (
@@ -164,7 +167,7 @@ export function RegulationTracker({ category }: { category?: CategoryId }) {
           </dl>
           <ol className="ins-milestones" aria-label={`${r.shortName} key dates`}>
             {r.milestones.map((m) => (
-              <li key={m.date + m.label} className={`is-${m.status}`}>
+              <li key={m.date + m.label} className={m.date <= (now ?? r.lastVerified) ? 'is-past' : 'is-upcoming'}>
                 <time dateTime={m.date}>{formatDate(m.date)}</time>
                 <span>{m.label}</span>
               </li>

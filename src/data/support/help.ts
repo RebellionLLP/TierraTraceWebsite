@@ -138,7 +138,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       },
       {
         t: 'p',
-        text: 'For the full picture, with links to the official texts, read [Digital Product Passports: where EU policy stands in 2026](/insights/digital-product-passports/eu-digital-product-passport-policy-2026).',
+        text: 'For the full picture, with links to the official texts, read [Digital Product Passports: where EU policy stands in 2026](/insights/digital-product-passports/eu-digital-product-passport-policy-2026). If you export, see [who registers a passport when the factory is outside the EU](/insights/digital-product-passports/eu-passport-registry-manufacturers-outside-eu), or go straight to [batteries](/industries/batteries) or [textiles](/industries/textiles).',
       },
       {
         t: 'note',
@@ -206,7 +206,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         t: 'p',
         text: 'When materials with a claimed characteristic (for example, organic or recycled) are mixed with others, a chain-of-custody model defines how the claim carries through. ISO 22095:2020 sets out the terminology; ISO 22095-2 (mass balance) and ISO 22095-3 (book and claim) were published in 2026.',
       },
-      { t: 'p', text: 'Read more in [Designing lot-level traceability across multi-tier supply chains](/insights/supply-chain-traceability/designing-lot-level-traceability).' },
+      { t: 'p', text: 'Read more in [Designing lot-level traceability across multi-tier supply chains](/insights/supply-chain-traceability/designing-lot-level-traceability), or see which records matter for [coffee](/industries/coffee) and [textiles](/industries/textiles).' },
     ],
     related: ['preparing-supply-chain-data', 'evidence-and-integrity'],
   },

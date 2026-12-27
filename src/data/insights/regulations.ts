@@ -2,10 +2,9 @@ import type { Development, LegalStatus, Regulation } from './types';
 
 /**
  * Regulatory tracker. Each date was read from the Official Journal text of the act (or the amending act)
- * on `lastVerified`. `status: 'upcoming'` on a milestone is relative to that check date, not to the
- * moment a visitor reads the page — the page shows the check date so readers can judge freshness.
+ * on `lastVerified`. The page works out from the date whether a milestone has passed.
  */
-const V = '2026-10-21';
+const V = '2026-12-27';
 
 export const STATUS_LABEL: Record<LegalStatus, string> = {
   'in-force': 'In force and applying',
@@ -29,13 +28,13 @@ export const REGULATIONS: Regulation[] = [
     adopted: '2024-06-13',
     entryIntoForce: '2024-07-18',
     milestones: [
-      { date: '2024-07-18', label: 'Entry into force (20 days after publication on 28 June 2024)', status: 'past' },
-      { date: '2026-07-19', label: 'Commission to have set up the digital product passport registry (Art. 13)', status: 'past' },
-      { date: '2026-07-19', label: 'Ban on destroying unsold apparel, clothing accessories and footwear applies to large enterprises (Art. 25, Annex VII)', status: 'past' },
-      { date: '2030-07-19', label: 'Destruction ban applies to medium-sized enterprises; micro and small enterprises are excluded (Art. 25)', status: 'upcoming' },
+      { date: '2024-07-18', label: 'Entry into force (20 days after publication on 28 June 2024)' },
+      { date: '2026-07-19', label: 'Ban on destroying unsold apparel, clothing accessories and footwear applies to large enterprises (Art. 25, Annex VII)' },
+      { date: '2026-07-20', label: 'Digital product passport registry opens, one day after the deadline in Art. 13' },
+      { date: '2030-07-19', label: 'Destruction ban applies to medium-sized enterprises; micro and small enterprises are excluded (Art. 25)' },
     ],
     scope: 'Physical goods placed on the market or put into service, including components and intermediate products; food, feed, medicinal products and certain vehicles are excluded (Art. 1(2)). Obligations attach to the product groups covered by each delegated act.',
-    sourceIds: ['espr', 'espr-plan'],
+    sourceIds: ['espr', 'registry-act', 'dpp-timeline', 'espr-plan'],
     categories: ['digital-product-passports', 'compliance-readiness'],
     lastVerified: V,
   },
@@ -50,12 +49,12 @@ export const REGULATIONS: Regulation[] = [
     statusNote: 'Applies in stages. The battery passport is the first sector passport with a fixed legal start date.',
     adopted: '2023-07-12',
     milestones: [
-      { date: '2024-02-18', label: 'General application date (Art. 96)', status: 'past' },
-      { date: '2027-02-18', label: 'Battery passport required for LMT batteries, industrial batteries over 2 kWh and EV batteries (Art. 77)', status: 'upcoming' },
-      { date: '2027-02-18', label: 'All batteries to carry a QR code giving access to the passport or required information (Art. 13(6))', status: 'upcoming' },
+      { date: '2024-02-18', label: 'General application date (Art. 96)' },
+      { date: '2027-02-18', label: 'Battery passport required for LMT batteries, industrial batteries over 2 kWh and EV batteries (Art. 77)' },
+      { date: '2027-02-18', label: 'All batteries to carry a QR code giving access to the passport or required information (Art. 13(6))' },
     ],
     scope: 'All categories of batteries placed on the EU market; the passport obligation covers LMT, industrial (>2 kWh) and electric-vehicle batteries.',
-    sourceIds: ['battery'],
+    sourceIds: ['battery', 'battery-faq'],
     categories: ['digital-product-passports', 'compliance-readiness'],
     lastVerified: V,
   },
@@ -72,16 +71,16 @@ export const REGULATIONS: Regulation[] = [
     adopted: '2023-05-31',
     amendedBy: ['Regulation (EU) 2025/2650 (published 23 December 2025)', 'Delegated Regulation (EU) 2026/2102 (published 17 September 2026)'],
     milestones: [
-      { date: '2025-12-23', label: 'Amending Regulation (EU) 2025/2650 published; in force three days later', status: 'past' },
-      { date: '2026-04-30', label: 'Deadline for the Commission’s simplification review report (Art. 34(1a))', status: 'past' },
-      { date: '2026-12-30', label: 'Core obligations apply (Art. 38(2), as amended)', status: 'upcoming' },
-      { date: '2027-06-30', label: 'Applies to micro and small operators established by 31 December 2024 (Art. 38(3), as amended)', status: 'upcoming' },
-      { date: '2027-12-30', label: 'Applies to products added by Delegated Regulation (EU) 2026/2102, including instant coffee', status: 'upcoming' },
+      { date: '2025-12-23', label: 'Amending Regulation (EU) 2025/2650 published; in force three days later' },
+      { date: '2026-04-30', label: 'Deadline for the Commission’s simplification review report (Art. 34(1a))' },
+      { date: '2026-12-30', label: 'Core obligations apply to large and medium-sized companies, and to smaller companies already covered by the EU Timber Regulation (Art. 38, as amended)' },
+      { date: '2027-06-30', label: 'Applies to other micro and small operators established by 31 December 2024 (Art. 38(3), as amended)' },
+      { date: '2027-12-30', label: 'Applies to products added by Delegated Regulation (EU) 2026/2102, including instant coffee' },
     ],
     scope: 'Cattle, cocoa, coffee, oil palm, rubber, soya and wood, and listed derived products placed on, made available on or exported from the EU market.',
-    sourceIds: ['eudr', 'eudr-2025', 'eudr-2026'],
+    sourceIds: ['eudr', 'eudr-2025', 'eudr-2026', 'eudr-guide'],
     categories: ['supply-chain-traceability', 'compliance-readiness'],
-    lastVerified: '2026-12-27',
+    lastVerified: V,
   },
   {
     id: 'csrd',
@@ -96,13 +95,13 @@ export const REGULATIONS: Regulation[] = [
     adopted: '2022-12-14',
     amendedBy: ['Directive (EU) 2025/794 (stop-the-clock)', 'Directive (EU) 2026/470 (Omnibus I)'],
     milestones: [
-      { date: '2025-04-16', label: 'Stop-the-clock directive published: later reporting waves moved to financial years from 1 January 2027 and 1 January 2028', status: 'past' },
-      { date: '2026-03-18', label: 'Omnibus I Directive enters into force', status: 'past' },
-      { date: '2027-03-19', label: 'Member States to transpose the Omnibus I reporting amendments', status: 'upcoming' },
-      { date: '2027-07-01', label: 'New deadline for the Commission to adopt limited-assurance standards', status: 'upcoming' },
+      { date: '2025-04-16', label: 'Stop-the-clock directive published: later reporting waves moved to financial years from 1 January 2027 and 1 January 2028' },
+      { date: '2026-03-18', label: 'Omnibus I Directive enters into force' },
+      { date: '2027-03-19', label: 'Member States to transpose the Omnibus I reporting amendments' },
+      { date: '2027-07-01', label: 'New deadline for the Commission to adopt limited-assurance standards' },
     ],
     scope: 'After Omnibus I: undertakings with net turnover above EUR 450 million and more than 1,000 employees (individual level), with parallel rules for groups and issuers.',
-    sourceIds: ['csrd', 'stop-clock', 'omnibus'],
+    sourceIds: ['csrd', 'stop-clock', 'omnibus', 'csrd-page'],
     categories: ['sustainability-intelligence', 'compliance-readiness'],
     lastVerified: V,
   },
@@ -119,14 +118,14 @@ export const REGULATIONS: Regulation[] = [
     adopted: '2026-07-03',
     entryIntoForce: '2026-11-10',
     milestones: [
-      { date: '2026-09-21', label: 'Published in the Official Journal', status: 'past' },
-      { date: '2026-11-10', label: 'Entry into force (Art. 3)', status: 'past' },
-      { date: '2027-01-01', label: 'Applies to financial years beginning on or after this date; for FY2026 undertakings state which version they apply', status: 'upcoming' },
+      { date: '2026-09-21', label: 'Published in the Official Journal' },
+      { date: '2026-11-10', label: 'Entry into force (Art. 3)' },
+      { date: '2027-01-01', label: 'Applies to financial years beginning on or after this date; for FY2026 undertakings state which version they apply' },
     ],
     scope: 'Undertakings reporting under the CSRD. Replaces Annexes I and II to Delegated Regulation (EU) 2023/2772; double materiality is retained.',
     sourceIds: ['esrs-2026', 'esrs-1', 'efrag-esrs'],
     categories: ['sustainability-intelligence', 'compliance-readiness'],
-    lastVerified: '2026-12-27',
+    lastVerified: V,
   },
   {
     id: 'csddd',
@@ -141,9 +140,9 @@ export const REGULATIONS: Regulation[] = [
     adopted: '2024-06-13',
     amendedBy: ['Directive (EU) 2025/794 (stop-the-clock)', 'Directive (EU) 2026/470 (Omnibus I)'],
     milestones: [
-      { date: '2027-07-26', label: 'Commission general due diligence guidelines due', status: 'upcoming' },
-      { date: '2028-07-26', label: 'Member States to adopt and publish transposing measures', status: 'upcoming' },
-      { date: '2029-07-26', label: 'Member States apply the measures', status: 'upcoming' },
+      { date: '2027-07-26', label: 'Commission general due diligence guidelines due' },
+      { date: '2028-07-26', label: 'Member States to adopt and publish transposing measures' },
+      { date: '2029-07-26', label: 'Member States apply the measures' },
     ],
     scope: 'EU companies with more than 5,000 employees and more than EUR 1.5 billion net worldwide turnover, with equivalent rules for non-EU companies and franchising/licensing structures.',
     sourceIds: ['csddd', 'stop-clock', 'omnibus'],
@@ -162,11 +161,12 @@ export const REGULATIONS: Regulation[] = [
     adopted: '2024-11-27',
     entryIntoForce: '2024-12-13',
     milestones: [
-      { date: '2024-12-13', label: 'Entry into force; listed provisions apply (Art. 39)', status: 'past' },
-      { date: '2027-12-14', label: 'General application: prohibition on placing or exporting products made with forced labour', status: 'upcoming' },
+      { date: '2024-12-13', label: 'Entry into force; listed provisions apply (Art. 39)' },
+      { date: '2026-06-30', label: 'Commission launches its preparedness package and single portal' },
+      { date: '2027-12-14', label: 'General application: prohibition on placing or exporting products made with forced labour' },
     ],
     scope: 'All products, including components, regardless of sector or origin, whether domestic or imported, made available on or exported from the EU market.',
-    sourceIds: ['forced-labour'],
+    sourceIds: ['forced-labour', 'forced-labour-portal'],
     categories: ['supply-chain-traceability', 'compliance-readiness'],
     lastVerified: V,
   },
@@ -174,6 +174,19 @@ export const REGULATIONS: Regulation[] = [
 
 /** Dated developments, newest first. Each links to the original publication. */
 export const DEVELOPMENTS: Development[] = [
+  {
+    id: 'eudr-apply',
+    headline: 'Commission confirms the EUDR starts to apply on 30 December 2026',
+    publisher: 'European Commission · Directorate-General for Environment',
+    publishedAt: '2026-12-15',
+    eventDate: '2026-12-30',
+    eventLabel: 'Starts to apply',
+    summary:
+      'The Commission says the deforestation regulation will gradually begin to apply from 30 December 2026 and that its Information System is running. Companies must submit a due diligence statement or a simplified declaration before placing goods on the EU market.',
+    url: 'https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en',
+    categories: ['supply-chain-traceability', 'compliance-readiness'],
+    lastVerified: '2026-12-27',
+  },
   {
     id: 'esrs-oj',
     headline: 'Simplified ESRS published in the Official Journal',
@@ -185,7 +198,20 @@ export const DEVELOPMENTS: Development[] = [
       'Delegated Regulation (EU) 2026/1563, adopted on 3 July 2026, revises the first set of ESRS. It entered into force on 10 November 2026 and applies to financial years beginning on or after 1 January 2027.',
     url: 'https://eur-lex.europa.eu/eli/reg_del/2026/1563/oj',
     categories: ['sustainability-intelligence', 'compliance-readiness'],
-    lastVerified: '2026-10-21',
+    lastVerified: '2026-12-27',
+  },
+  {
+    id: 'dpp-registry-act',
+    headline: 'Rules for the EU product passport registry published',
+    publisher: 'European Commission · Official Journal of the EU',
+    publishedAt: '2026-07-17',
+    eventDate: '2026-07-20',
+    eventLabel: 'Registry opened',
+    summary:
+      'Implementing Regulation (EU) 2026/1778 sets out how companies prove their identity, register passports and keep the registration up to date.',
+    url: 'https://eur-lex.europa.eu/eli/reg_impl/2026/1778/oj',
+    categories: ['digital-product-passports', 'compliance-readiness'],
+    lastVerified: '2026-12-27',
   },
   {
     id: 'esrs-adopted',
@@ -220,7 +246,7 @@ export const DEVELOPMENTS: Development[] = [
       'Directive (EU) 2026/470 limits CSRD reporting to undertakings above EUR 450 million turnover and 1,000 employees, raises CSDDD thresholds to 5,000 employees and EUR 1.5 billion, and moves CSDDD application to 26 July 2029.',
     url: 'https://eur-lex.europa.eu/eli/dir/2026/470/oj',
     categories: ['sustainability-intelligence', 'compliance-readiness'],
-    lastVerified: '2026-10-21',
+    lastVerified: '2026-12-27',
   },
   {
     id: 'eudr-amend',
@@ -231,7 +257,7 @@ export const DEVELOPMENTS: Development[] = [
       'Regulation (EU) 2025/2650 moves the core EUDR obligations to 30 December 2026, and to 30 June 2027 for micro and small operators established by 31 December 2024. It also required a Commission simplification review by 30 April 2026.',
     url: 'https://eur-lex.europa.eu/eli/reg/2025/2650/oj',
     categories: ['supply-chain-traceability', 'compliance-readiness'],
-    lastVerified: '2026-10-21',
+    lastVerified: '2026-12-27',
   },
   {
     id: 'espr-plan',
@@ -253,6 +279,6 @@ export const DEVELOPMENTS: Development[] = [
       'Directive (EU) 2025/794 moved the second and third CSRD reporting waves to financial years starting on or after 1 January 2027 and 1 January 2028, and postponed CSDDD transposition and application.',
     url: 'https://eur-lex.europa.eu/eli/dir/2025/794/oj',
     categories: ['sustainability-intelligence', 'compliance-readiness'],
-    lastVerified: '2026-10-21',
+    lastVerified: '2026-12-27',
   },
 ];

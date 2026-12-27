@@ -5,9 +5,9 @@ import type { LegalDoc } from './types';
  *
  * What was verified (21 October 2026) and used below:
  * - Hosting: www.tierratrace.in is served by Vercel over HTTPS with HSTS (response headers).
- * - The website's own code sets no cookies and uses no localStorage/sessionStorage (source inspection);
- *   no analytics or advertising scripts are loaded.
- * - Third-party requests: none from the browser. Fonts are self-hosted (@fontsource, bundled by Vite) since
+ * - Since 28 December 2026: Google Analytics loads only after the visitor accepts (lib/analytics.ts). The answer
+ *   is kept in localStorage. Before an answer, or after "No thanks", no cookie is set. No advertising scripts.
+ * - Third-party requests: none from the browser unless analytics is accepted. Fonts are self-hosted (@fontsource, bundled by Vite) since
  *   31 October 2026; before that they loaded from Google Fonts.
  * - Personal data collected: the Contact form (name, work email, company, role, industry, message) and the
  *   Support form (name, business email, organisation, category, product/module, subject, description,
@@ -71,15 +71,15 @@ export const PRIVACY: LegalDoc = {
       title: '6. Technical and usage information',
       body: [
         { t: 'p', text: 'When you visit the website, our hosting provider processes technical information needed to deliver pages, such as your IP address, browser type and the pages requested. The fonts used on the website are served from the website itself, so loading them does not send your information to another company.' },
-        { t: 'p', text: 'We do not use analytics or advertising tools on the website.' },
-        { t: 'review', text: 'Hosting provider log contents and retention as configured for this project (Vercel), and whether any analytics are planned.' },
+        { t: 'p', text: 'If you accept, we use Google Analytics to count visits, see which pages people read and count sent forms. It receives your browser and device type, approximate location, the pages you open and the site you came from. We do not send it anything you type into a form, and we have turned off its advertising features. If you choose “No thanks”, it does not load.' },
+        { t: 'review', text: 'Hosting provider log contents and retention as configured for this project (Vercel), and the Google Analytics data retention period.' },
       ],
     },
     {
       id: 'cookies',
       title: '7. Cookies and similar technologies',
       body: [
-        { t: 'p', text: 'The website’s own code does not set cookies and does not store information in your browser.' },
+        { t: 'p', text: 'We store your answer about analytics in your browser, so we do not ask on every visit. If you accept, Google Analytics sets cookies whose names start with “_ga” to tell one visit from another. You can change your answer at any time with “Analytics choice” at the bottom of every page. If you change it to “No thanks”, we delete those cookies.' },
         { t: 'review', text: 'Whether the hosting provider may set security or bot-protection cookies for this deployment, and whether a cookie notice is required as a result.' },
       ],
     },
@@ -115,6 +115,7 @@ export const PRIVACY: LegalDoc = {
           head: ['Provider', 'Purpose'],
           rows: [
             ['Vercel', 'Website hosting and the server function that receives form submissions.'],
+            ['Google Analytics', 'Counting visits and page views, only if you accept.'],
             ['Resend', 'Delivering form submissions to our team by email, once configured.'],
           ],
         },

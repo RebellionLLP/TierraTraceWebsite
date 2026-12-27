@@ -157,6 +157,8 @@ export const APPROACH = {
         'Structure product and material information across battery manufacturing, supplier relationships, production records, and lifecycle documentation.',
       image: { src: indBattery, alt: 'Pouch-cell forming and electrode punching machines on a battery production line' },
       focus: '40% 60%',
+      ctaLabel: 'Battery passports',
+      ctaHref: '/industries/batteries',
     },
     {
       id: 'electronics',
@@ -282,6 +284,7 @@ export const FOOTER = {
         { label: 'TierraTrace Atlas', to: '/platform/atlas' },
         { label: 'TierraTrace Studio', to: '/platform/studio' },
         { label: 'Textiles & Apparel', to: '/industries/textiles' },
+        { label: 'Battery Passports', to: '/industries/batteries' },
         { label: 'Coffee & EUDR', to: '/industries/coffee' },
         { label: 'All industries', to: 'industries' },
       ],

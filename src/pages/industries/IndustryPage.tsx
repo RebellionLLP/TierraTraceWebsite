@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, ChevronRight, CircleCheck, Square } from 'luc
 import { CTA } from '../../components/Closing';
 import { FeatureGrid } from '../../components/product';
 import { Container, PrimaryButton, Reveal, SecondaryButton, SectionHeading } from '../../components/ui';
-import { INDUSTRY_PAGES, type IndustryPageContent } from '../../data/industryPages';
+import { INDUSTRY_PAGES, type IndustryPageContent, type Source } from '../../data/industryPages';
 import { formatDate } from '../../data/insights';
 import { usePageMeta } from '../../lib/usePageMeta';
 import { NotFoundPanel } from '../support/NotFoundPanel';
@@ -12,6 +12,15 @@ export default function IndustryPage() {
   const { slug } = useParams<{ slug: string }>();
   const p = INDUSTRY_PAGES.find((x) => x.slug === slug);
   return p ? <Industry key={p.slug} p={p} /> : <NotFoundPanel area="Industry" back="/" />;
+}
+
+function SourceLink({ s }: { s: Source }) {
+  return (
+    <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-tt-green-ink underline underline-offset-4">
+      {s.label} <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
 }
 
 function Industry({ p }: { p: IndustryPageContent }) {
@@ -96,10 +105,7 @@ function Industry({ p }: { p: IndustryPageContent }) {
                 <p className="mt-2.5 text-[16px] leading-[1.65] text-tt-muted">{x.text}</p>
                 <p className="mt-3 flex flex-col gap-1 text-[14px]">
                   {x.sources.map((s) => (
-                    <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-tt-green-ink underline underline-offset-4">
-                      {s.label} <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
+                    <SourceLink key={s.label} s={s} />
                   ))}
                 </p>
               </li>
@@ -145,6 +151,11 @@ function Industry({ p }: { p: IndustryPageContent }) {
               <Reveal key={x.q}>
                 <h3 className="text-[20px] font-semibold leading-snug tracking-tight">{x.q}</h3>
                 <p className="mt-2.5 text-[16px] leading-[1.65] text-tt-muted">{x.a}</p>
+                {x.source && (
+                  <p className="mt-2 text-[14px]">
+                    <SourceLink s={x.source} />
+                  </p>
+                )}
               </Reveal>
             ))}
           </div>

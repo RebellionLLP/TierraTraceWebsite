@@ -22,7 +22,7 @@ React 19 + Vite + Tailwind 4 marketing site. Every page has its own address and 
 | Passport | `/platform/passport` | `src/pages/platform/passport` | In the header menu; demo QR points at `DPP_DEMO_URL` |
 | Trace | `/platform/trace` | `src/pages/platform/trace` | In the header menu |
 | Carbon, Verify, Insights (product), Connect | `/platform/{carbon,verify,insights,connect}` | `src/pages/platform/*` | Built but **not** in the header or footer; reached from "works with the rest of the platform" |
-| Industries | `/industries/{textiles,coffee}` | `src/pages/industries`, content in `src/data/industryPages.ts` | Linked from the home carousel and the footer. Recheck the linked EU pages before changing a date |
+| Industries | `/industries/{textiles,coffee,batteries}` | `src/pages/industries`, content in `src/data/industryPages.ts` | Linked from the home carousel and the footer. Recheck the linked EU pages before changing a date |
 | Insights (research hub) | `/insights`, `/insights/:category`, `/insights/:category/:article` | `src/pages/insights`, content in `src/data/insights` | Cited articles and regulation tracker |
 | Support, Help, Docs | `/support`, `/help[/:slug]`, `/docs[/:slug]` | `src/pages/support`, content in `src/data/support` | |
 | Privacy, Terms | `/privacy`, `/terms` | `src/pages/support/LegalPage.tsx` | Drafts pending legal review, `noindex` until approved |

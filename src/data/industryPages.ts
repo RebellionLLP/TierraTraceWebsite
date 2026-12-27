@@ -7,7 +7,7 @@ import { APPROACH } from './siteContent';
  * read on `updated`. Check those pages again before changing a date here. Product statements describe what
  * TierraTrace does in testing today: no customers, results or timelines are claimed.
  */
-type Source = { label: string; url: string };
+export type Source = { label: string; url: string };
 
 export type IndustryPageContent = {
   slug: string;
@@ -23,7 +23,7 @@ export type IndustryPageContent = {
   rules: { title: string; accent: string; points: { title: string; text: string; sources: Source[] }[] };
   features: Feature[];
   checklist: { title: string; accent: string; lead: string; items: string[] };
-  faq: { q: string; a: string }[];
+  faq: { q: string; a: string; source?: Source }[];
   related: { label: string; to: string }[];
 };
 
@@ -46,6 +46,12 @@ const EUDR = { label: 'Regulation (EU) 2023/1115', url: 'https://eur-lex.europa.
 const EUDR_RISK = { label: 'Implementing Regulation (EU) 2025/1093', url: 'https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj' };
 
 const EUDR_ACT = { label: 'Delegated Regulation (EU) 2026/2102', url: 'https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj' };
+
+const BATTERY = { label: 'Regulation (EU) 2023/1542', url: 'https://eur-lex.europa.eu/eli/reg/2023/1542/oj' };
+const EC_BATTERY = {
+  label: 'European Commission: battery passport',
+  url: 'https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/batteries_en',
+};
 
 export const INDUSTRY_PAGES: IndustryPageContent[] = [
   {
@@ -237,6 +243,11 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
         a: 'Yes. The simplified process removes the risk assessment and mitigation steps. It does not remove the duty to collect information under Article 9.',
       },
       {
+        q: 'Can growers use the Coffee Board’s app for plot data?',
+        a: 'Press reports from December 2025 say the India Coffee App has an EUDR module where growers upload documents and coordinates. Ask your growers whether they are registered there, and check with the Coffee Board for the current process.',
+        source: { label: 'Onmanorama, 4 December 2025', url: 'https://www.onmanorama.com/news/business/2025/12/04/europian-union-deforestation-law-puts-kerala-coffee-trade-alert-compliance-window-narrows.html' },
+      },
+      {
         q: 'What if one lot in a blend has no plot data?',
         a: 'The regulation asks for the location of every plot behind the product. Keep that lot apart until you have its data, and speak to your buyer before you blend it.',
       },
@@ -249,6 +260,104 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
       { label: 'Batch and supply chain traceability software', to: '/platform/trace' },
       { label: 'EU supply chain rules: dates and changes', to: '/insights/compliance-readiness/compliance-readiness-in-force-and-upcoming' },
       { label: 'Preparing supply chain data', to: '/help/preparing-supply-chain-data' },
+    ],
+  },
+  {
+    slug: 'batteries',
+    name: 'Batteries',
+    title: 'EU Battery Passport 2027: Records to Prepare | TierraTrace',
+    description:
+      'EU battery passports are mandatory from 18 February 2027. See which batteries need one, who must create it, and which records suppliers should prepare.',
+    updated: '2026-12-27',
+    h1: ['EU battery passports', 'start 18 February 2027.'],
+    lead: 'The company that places the finished battery on the EU market must create the passport. It will need data from cell, module and component suppliers. TierraTrace links component lots, test reports and production batches to the battery they belong to.',
+    proof: ['Component lots linked to batches', 'Test reports kept with the model', 'Passports opened by QR code'],
+    image: image('battery'),
+    records: {
+      title: 'What the passport asks for.',
+      accent: 'Where to look first.',
+      lead: 'Annex XIII of the Batteries Regulation has the full list, and not every item applies to every battery. These groups usually need input from more than one company.',
+      head: ['Passport information', 'Record to prepare', 'Who usually has it'],
+      rows: [
+        ['Chemistry and critical raw materials', 'Bill of materials with declared substances', 'Cell maker'],
+        ['Carbon footprint, where the rules require it', 'Calculation, method and source data', 'Battery maker, with supplier data'],
+        ['Recycled content, where the rules require it', 'Supplier declarations linked to material lots', 'Material and cell suppliers'],
+        ['Capacity, voltage, power and expected lifetime', 'Test reports that name the model and test method', 'Test laboratory and design team'],
+        ['Dismantling and spare parts', 'Drawings, disassembly steps and part numbers', 'Pack design team'],
+        ['EU declaration of conformity', 'The signed declaration for the model', 'Battery maker'],
+      ],
+    },
+    rules: {
+      title: 'Battery passport rules,',
+      accent: 'as they stand.',
+      points: [
+        {
+          title: 'Three battery groups need a passport',
+          text: 'Electric vehicle batteries, batteries for light means of transport such as e-bikes and e-scooters, and industrial batteries above 2 kWh. The date applies to batteries placed on the market or put into service from 18 February 2027.',
+          sources: [EC_BATTERY, { ...BATTERY, label: 'Regulation (EU) 2023/1542, Article 77' }],
+        },
+        {
+          title: 'Component suppliers do not create it',
+          text: 'The Commission says the duty lies with the operator that places the finished battery on the market. Suppliers of components or modules should still expect data requests from that customer.',
+          sources: [EC_BATTERY],
+        },
+        {
+          title: 'Each battery has its own identity',
+          text: 'The passport covers the model and the individual battery. It opens from a QR code linked to a unique identifier, which the operator must also upload to the EU registry.',
+          sources: [{ ...BATTERY, label: 'Regulation (EU) 2023/1542, Article 77' }],
+        },
+        {
+          title: 'Some information is restricted',
+          text: 'Anyone can read the basic model information. Detailed composition and dismantling data are for people with a legitimate interest, and test reports are for the authorities.',
+          sources: [{ ...BATTERY, label: 'Regulation (EU) 2023/1542, Annex XIII' }],
+        },
+      ],
+    },
+    features: [
+      { icon: GitBranch, title: 'Component to battery batch', body: 'Record which cell and component lots went into each production batch.' },
+      { icon: ScanSearch, title: 'Find affected batteries', body: 'Start from one cell lot and list the batches and shipments that used it.' },
+      { icon: FileCheck2, title: 'Test reports in place', body: 'Attach reports, declarations and certificates to the product or batch they cover.' },
+      { icon: BadgeCheck, title: 'Recall by batch', body: 'Mark a faulty batch, and TierraTrace marks the batches made from it.' },
+      { icon: Truck, title: 'Supplier records', body: 'Keep each supplier, its approval and its certificates in one place.' },
+      { icon: QrCode, title: 'A passport from your records', body: 'Publish a signed product passport that opens from a QR code.' },
+    ],
+    checklist: {
+      title: 'Check one battery model',
+      accent: 'before February.',
+      lead: 'Choose the model you sell most in the EU, or supply parts for, and work through this list with your customer.',
+      items: [
+        'Does the battery fall into one of the three groups?',
+        'Which company places the finished battery on the EU market?',
+        'Have you agreed in writing who supplies each data point?',
+        'Can you link a battery serial number to its cell lots?',
+        'Do test reports name the exact model and the test method?',
+        'Do you know which data is public and which is restricted?',
+        'Who will correct the passport when something changes?',
+      ],
+    },
+    faq: [
+      {
+        q: 'We make cells or battery parts in India. Do we need a passport?',
+        a: 'The company that places the finished battery on the EU market creates it. Your customer will probably ask you for composition, test and origin data, so agree the format early.',
+      },
+      {
+        q: 'What if we export finished batteries?',
+        a: 'Work out who places them on the EU market: your company or your importer. That company is responsible for keeping the passport accurate, complete and up to date. Take advice if the answer is unclear.',
+      },
+      {
+        q: 'Where is the official list of data points?',
+        a: 'Annex XIII of the regulation sets the information. The Commission also publishes a table of data points for each battery category.',
+        source: EC_BATTERY,
+      },
+      {
+        q: 'What does TierraTrace cover for batteries?',
+        a: 'It covers component lots, production batches, documents and the passport page. Uploading identifiers to the EU registry and collecting live data from a battery in use are separate work, so raise them with us at the start.',
+      },
+    ],
+    related: [
+      { label: 'Digital Product Passport software', to: '/platform/passport' },
+      { label: 'Product carbon footprint', to: '/platform/carbon' },
+      { label: 'EU passport policy in 2026', to: '/insights/digital-product-passports/eu-digital-product-passport-policy-2026' },
     ],
   },
 ];

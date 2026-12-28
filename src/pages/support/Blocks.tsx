@@ -80,7 +80,7 @@ function CodeBlock({ lang, code, caption }: { lang: string; code: string; captio
   );
 }
 
-/** Renders content blocks. h2 ids become linkable anchors (scrolled in place; the site uses hash routing). */
+/** Renders content blocks. h2 ids become linkable anchors (scrolled in place, shared as `?s=id`). */
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
@@ -97,9 +97,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                   onClick={(e) => {
                     e.preventDefault();
                     document.getElementById(b.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    const url = new URL(window.location.href);
-                    const [route] = url.hash.split('?');
-                    window.history.replaceState(null, '', `${route}?s=${b.id}`);
+                    window.history.replaceState(null, '', `${window.location.pathname}?s=${b.id}`);
                   }}
                 >
                   <Link2 className="h-4 w-4" aria-hidden />

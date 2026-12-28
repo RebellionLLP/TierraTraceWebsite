@@ -16,7 +16,7 @@ import indConsumer from '../assets/industries/consumer-goods.webp';
 import fwEu from '../assets/frameworks/eu-commission.webp';
 import fwForest from '../assets/frameworks/forest-mist.webp';
 import heroLandscape from '../assets/hero/tierratrace-hero-landscape.webp';
-import missionLandscape from '../assets/sections/mission-landscape.webp';
+import missionLandscape from '../assets/sections/mission-landscape-small.webp';
 import passportPhoto from '../assets/sections/solution-passport.webp';
 import portPhoto from '../assets/sections/trust-port.webp';
 import earthPhoto from '../assets/sections/cta-earth.webp';

@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Nav } from './components/layout/Nav';
 import { Footer } from './components/layout/Footer';
+import { ConsentBar } from './components/layout/ConsentBar';
 import { ScrollManager } from './components/layout/ScrollManager';
 import Home from './pages/home/Home';
 // Every other route loads on demand so the first visit doesn't download all product demos.
@@ -24,6 +25,7 @@ const DocsPage = lazy(() => import('./pages/support/DocsPage'));
 const LegalPage = lazy(() => import('./pages/support/LegalPage'));
 const CreditsPage = lazy(() => import('./pages/CreditsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const IndustryPage = lazy(() => import('./pages/industries/IndustryPage'));
 const NewsroomPage = lazy(() => import('./pages/NewsroomPage'));
 
 export default function App() {
@@ -56,6 +58,7 @@ export default function App() {
             <Route path="/platform/verify" element={<VerifyPage />} />
             <Route path="/platform/insights" element={<InsightsPage />} />
             <Route path="/platform/connect" element={<ConnectPage />} />
+            <Route path="/industries/:slug" element={<IndustryPage />} />
             <Route path="/insights" element={<InsightsIndexPage />} />
             <Route path="/insights/:slug" element={<InsightPostPage />} />
             <Route path="/insights/:category/:article" element={<InsightArticlePage />} />
@@ -73,6 +76,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <ConsentBar />
     </div>
   );
 }

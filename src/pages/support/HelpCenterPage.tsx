@@ -33,7 +33,7 @@ const SUGGESTIONS = ['Digital Product Passport', 'Traceability', 'Supplier data'
 
 export default function HelpCenterPage() {
   usePageMeta({
-    title: 'TierraTrace Help Center | Product Guidance',
+    title: 'Help Center | TierraTrace',
     description: 'Practical answers, product guidance and resources to help you understand and use TierraTrace.',
     path: '/help',
   });

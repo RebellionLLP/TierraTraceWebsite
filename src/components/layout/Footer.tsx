@@ -4,6 +4,7 @@ import logoLight from '../../assets/tierratrace-logo-light.png';
 import { CLOSING_CTA, FOOTER } from '../../data/siteContent';
 import { InView, Words } from '../../lib/motion';
 import { SmartLink } from '../ui';
+import { openConsent } from './ConsentBar';
 import './site-footer.css';
 
 /** Frame 7 — dark footer with the oversized forest wordmark, followed by the collaboration CTA panel. */
@@ -63,6 +64,10 @@ export function Footer() {
           © {new Date().getFullYear()} Rebellion LLP. All rights reserved.
           {' · '}
           <Link to="/credits">Image credits</Link>
+          {' · '}
+          <button type="button" onClick={openConsent} className="underline">
+            Analytics choice
+          </button>
         </p>
 
         <h2 id="ft-title" className="sr-only">

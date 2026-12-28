@@ -3,12 +3,13 @@ import { RecallSection } from './RecallSection';
 import { EvidencePanel } from './EvidencePanel';
 import { Features } from './Features';
 import { CTA } from '../../../components/Closing';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 export default function TracePage() {
   usePageMeta({
-    title: 'TierraTrace Trace — End-to-end traceability',
-    description: 'Connect product and material journeys across suppliers, manufacturing, distribution and downstream stakeholders.',
+    title: 'Batch & Supply Chain Traceability Software | TierraTrace',
+    description: 'Follow a lot from supplier to shipment and back. Link batches, movements and certificates so you can answer buyers and scope a recall.',
     path: '/platform/trace',
   });
   return (
@@ -17,6 +18,7 @@ export default function TracePage() {
       <RecallSection />
       <EvidencePanel />
       <Features />
+      <RelatedReading page="trace" />
       <CTA />
     </>
   );

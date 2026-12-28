@@ -1,13 +1,14 @@
 import { DppHero } from './dpp/DppHero';
 import { DppConnects, DppCta, DppDemo, DppJourneys } from './dpp/DppSections';
 import { HowItWorks } from './dpp/HowItWorks';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 import '../../home/sections/sections.css';
 import './dpp/dpp.css';
 
-const TITLE = 'Digital Product Passport | TierraTrace by Rebellion LLP';
+const TITLE = 'Digital Product Passport Software | TierraTrace';
 const DESCRIPTION =
-  'Explore TierraTrace Digital Product Passports for connected product information, provenance, supporting evidence and lifecycle records.';
+  'Create Digital Product Passports from your own product, batch and document records. Each published passport is signed and opens from a QR code.';
 
 /** Digital Product Passport sub-landing page. */
 export default function PassportPage() {
@@ -20,6 +21,7 @@ export default function PassportPage() {
       <HowItWorks />
       <DppDemo />
       <DppJourneys />
+      <RelatedReading page="passport" />
       <DppCta />
     </div>
   );

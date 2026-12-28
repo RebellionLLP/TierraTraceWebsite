@@ -4,6 +4,7 @@ import { CTA, MorePlatform } from '../../../components/Closing';
 import { PcfCard } from './PcfCard';
 import { Lineage } from './Lineage';
 import { Trajectory } from './Trajectory';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 const LEAD =
@@ -11,7 +12,7 @@ const LEAD =
 
 // Content follows docs/prd/web-carbon.md (§1–3, §8, §12.7–12.19).
 export default function CarbonPage() {
-  usePageMeta({ title: 'TierraTrace Carbon — Carbon footprint & sustainability', description: LEAD, path: '/platform/carbon' });
+  usePageMeta({ title: 'Product Carbon Footprint Software | TierraTrace Carbon', description: 'Calculate product carbon footprints from recorded activity and emission factors, and trace every figure back to its source records.', path: '/platform/carbon' });
   return (
     <>
       <ProductHero
@@ -54,6 +55,7 @@ export default function CarbonPage() {
           { icon: Users, title: 'Supplier scorecards', body: 'Run data campaigns, import supplier PCFs and score the value chain — with data coverage shown on every score.' },
         ]}
       />
+      <RelatedReading page="carbon" />
       <MorePlatform current="carbon" />
       <CTA />
     </>

@@ -69,7 +69,7 @@
   /* Height of the letters at full width; the viewBox is 1000 × 176. */
   --lh-full: 91cqw;
   /* Tallest the letters may get when the line has to move down for them. */
-  --lh-tall: 36cqh;
+  --lh-tall: 33cqh;
   /*
    * The hill line: where the normal crop puts it, or lower when a short, wide window would leave no room
    * for the letters between the nav and the hills. Never lower than the photo can reach.

@@ -12,9 +12,9 @@ import './sections/sections.css';
 /** Homepage: hero, then the editorial sections (header, footer + closing CTA come from the app shell). */
 export default function Home() {
   usePageMeta({
-    title: 'TierraTrace — Digital Product Passports, Traceability & Sustainability Intelligence',
+    title: 'Digital Product Passports & Traceability | TierraTrace',
     description:
-      'A unified platform to create digital product passports, enable end-to-end traceability and unlock sustainability intelligence.',
+      'Traceability and Digital Product Passport software for manufacturers and exporters. Link lots, batches and documents, then publish a signed passport.',
     path: '/',
   });
   return (

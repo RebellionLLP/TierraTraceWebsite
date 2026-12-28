@@ -38,12 +38,12 @@ function ArticleView({ a }: { a: Article }) {
       dateModified: a.updatedAt ?? a.publishedAt,
       author: { '@type': 'Organization', name: a.author },
       publisher: { '@type': 'Organization', name: 'Rebellion LLP' },
-      mainEntityOfPage: `${SITE_URL}/#${articlePath(a)}`,
+      mainEntityOfPage: `${SITE_URL}${articlePath(a)}`,
       citation: refs.map((id) => SOURCE_BY_ID[id].url),
     }),
     [a, refs],
   );
-  usePageMeta({ title: `${a.title} | TierraTrace Insights`, description: a.excerpt, path: articlePath(a), image: c.image.src, jsonLd });
+  usePageMeta({ title: a.seoTitle ?? `${a.title} | TierraTrace`, description: a.excerpt, path: articlePath(a), image: c.image.src, jsonLd });
 
   const Cite = ({ ids }: { ids?: string[] }) =>
     ids?.length ? (
@@ -54,7 +54,7 @@ function ArticleView({ a }: { a: Article }) {
             href={`#ref-${id}`}
             aria-label={`Source ${num(id)}: ${SOURCE_BY_ID[id].title}`}
             onClick={(e) => {
-              // hash routing: scroll to the reference instead of changing the route
+              // scroll to the reference without changing the address
               e.preventDefault();
               document.getElementById(`ref-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }}
@@ -165,6 +165,21 @@ function ArticleView({ a }: { a: Article }) {
             </Link>
           )}
         </section>
+
+        {a.next && (
+          <nav className="ins-refs" aria-labelledby="next">
+            <h2 id="next">Put it into practice</h2>
+            <ul className="mt-4 space-y-3 text-[16px]">
+              {a.next.map((n) => (
+                <li key={n.to}>
+                  <Link to={n.to} className="inline-flex items-center gap-1.5 font-semibold text-tt-green-ink hover:underline">
+                    {n.label} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <section className="ins-refs" aria-labelledby="refs">
           <h2 id="refs">Sources and references</h2>

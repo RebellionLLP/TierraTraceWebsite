@@ -11,8 +11,9 @@ export default function LegalPage({ which }: { which: 'privacy' | 'terms' }) {
   const doc: LegalDoc = which === 'privacy' ? PRIVACY : TERMS;
   usePageMeta({
     title: `${doc.title} | TierraTrace`,
-    description: `${doc.summary} Draft pending legal review.`,
+    description: doc.summary,
     path: `/${which}`,
+    noindex: true, // remove once the text is approved
   });
 
   return (

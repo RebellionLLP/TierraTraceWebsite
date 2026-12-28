@@ -53,7 +53,7 @@ function ProductVisual() {
         </svg>
 
         <div className="th-product th-in" style={{ animationDelay: '120ms' }}>
-          <img className="th-tee" src={tee.src} alt={tee.alt} width={tee.width} height={tee.height} fetchPriority="high" />
+          <img className="th-tee" src={tee.src} srcSet={tee.srcSet} sizes="(max-width: 767px) 360px, 640px" alt={tee.alt} width={tee.width} height={tee.height} fetchPriority="high" />
           <svg className="th-string" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
             <path d="M0 0 C 20 30, 60 60, 100 100" />
           </svg>
@@ -79,7 +79,7 @@ function ProductVisual() {
             <span className="th-chip">DPP</span>
           </div>
           <div className="th-card-id">
-            <img src={tee.src} alt="" width={64} height={64} />
+            <img src={tee.thumb} alt="" width={64} height={64} />
             <div>
               <p className="th-card-name">{p.product}</p>
               <p className="th-card-lot">{p.lot}</p>

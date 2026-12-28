@@ -23,18 +23,24 @@ export function LandingHero({ content = HERO }: { content?: HeroContent }) {
     <section id="top" data-hero className="lh scroll-mt-0" aria-labelledby="lh-title" style={style}>
       <div className="lh-frame">
         <div className="lh-stage">
-          <img
-            className="lh-photo"
-            src={bg.src}
-            width={bg.width}
-            height={bg.height}
-            alt={bg.alt}
-            fetchPriority="high"
-            decoding="async"
-          />
+          <picture>
+            <AvifSources {...bg.avif} />
+            <img
+              className="lh-photo"
+              src={bg.src}
+              width={bg.width}
+              height={bg.height}
+              alt={bg.alt}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
           <BackgroundWordmark text={content.wordmark} />
           {bg.foreground && (
-            <img className="lh-fore" src={bg.foreground} width={bg.width} height={bg.height} alt="" aria-hidden decoding="async" />
+            <picture>
+              <AvifSources {...bg.foreground.avif} />
+              <img className="lh-fore" src={bg.foreground.src} width={bg.width} height={bg.height} alt="" aria-hidden decoding="async" />
+            </picture>
           )}
         </div>
         <div className="lh-scrim" aria-hidden />
@@ -55,6 +61,16 @@ export function LandingHero({ content = HERO }: { content?: HeroContent }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Phones get the 1000px copy; browsers without AVIF fall back to the <img>. */
+function AvifSources({ full, small }: { full: string; small: string }) {
+  return (
+    <>
+      <source type="image/avif" media="(max-width: 767px)" srcSet={small} />
+      <source type="image/avif" srcSet={full} />
+    </>
   );
 }
 

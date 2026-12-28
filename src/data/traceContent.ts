@@ -29,7 +29,7 @@ export const TRACE_HERO = {
   layers: ['Materials', 'Origin', 'Evidence', 'Impact'],
 };
 
-/* ---------- Blockchain-powered traceability (the "open any stage" section) ---------- */
+/* ---------- Tamper-evident traceability (the "open any stage" section) ---------- */
 
 export type LedgerEvidence = { id: string; name: string; type: string; linkedTo: string; hash: string };
 export type LedgerStage = {
@@ -56,18 +56,18 @@ export type LedgerStage = {
  */
 export const TRACE_LEDGER = {
   id: 'ledger',
-  eyebrow: 'Blockchain-powered traceability',
+  eyebrow: 'Tamper-evident traceability',
   headline: 'Open any stage.',
   accent: 'See the proof behind it.',
   body: 'Every event is recorded on a tamper-evident ledger, connecting product journeys with verifiable evidence from raw material to customer.',
   capabilities: [
-    { title: 'Immutable records', body: 'Supply-chain events are recorded with references that help establish whether records have been altered.' },
+    { title: 'Tamper-evident records', body: 'Supply-chain events are recorded with references that help establish whether records have been altered.' },
     { title: 'Verifiable evidence', body: 'Associate manufacturing records, certificates, inspection reports and supporting documents with individual events.' },
     { title: 'End-to-end visibility', body: 'Connect relevant records across raw materials, processing, packaging, distribution and retail.' },
     { title: 'Independent verification', body: 'Allow authorised users to examine record integrity, evidence references and verification results.' },
   ],
   lot: 'LOT-JAG-2291',
-  ledger: 'Hyperledger Fabric · permissioned',
+  ledger: 'Signed, hash-chained log',
   note: 'Illustrative sample data for a fictional jaggery lot — not a live ledger record. A matching reference shows a record has not changed since it was written; it does not by itself prove the original information was accurate. If the ledger cannot be reached, the result reads “cannot verify”.',
   stages: [
     {

@@ -4,6 +4,7 @@ import { CTA, MorePlatform } from '../../../components/Closing';
 import { VerdictPhone } from './VerdictPhone';
 import { Pipeline } from './Pipeline';
 import { Surfaces } from './Surfaces';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 const LEAD =
@@ -11,7 +12,7 @@ const LEAD =
 
 // Content follows docs/prd/web-verify.md (§1–3, §12.1, §12.7, §12.8).
 export default function VerifyPage() {
-  usePageMeta({ title: 'TierraTrace Verify — Supplier & product verification', description: LEAD, path: '/platform/verify' });
+  usePageMeta({ title: 'QR Code Product Verification | TierraTrace Verify', description: 'Scan the QR code on a product to open its passport and check that the published record has not changed. No account needed.', path: '/platform/verify' });
   return (
     <>
       <ProductHero
@@ -50,6 +51,7 @@ export default function VerifyPage() {
           { icon: Webhook, title: 'Verification APIs', body: 'Public, partner and webhook APIs through the TierraTrace gateway — the same engine, the same verdicts.' },
         ]}
       />
+      <RelatedReading page="verify" />
       <MorePlatform current="verify" />
       <CTA />
     </>

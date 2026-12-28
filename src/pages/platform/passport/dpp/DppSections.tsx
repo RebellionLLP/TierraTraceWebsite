@@ -61,7 +61,7 @@ export function DppDemo() {
         <div className="dp-demo-copy">
           <Head label={d.label} headline={d.headline} body={d.body} id="dp-demo" />
           <InView className="dp-demo-product m-rise" delay={200}>
-            <img src={t.src} alt="The sample product: an off-white cotton crew-neck T-shirt" width={t.width} height={t.height} loading="lazy" />
+            <img src={t.thumb} alt="The sample product: an off-white cotton crew-neck T-shirt" width={t.width} height={t.height} loading="lazy" />
           </InView>
         </div>
         <InView className="dp-demo-panel m-rise" delay={120}>

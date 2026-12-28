@@ -24,13 +24,22 @@ export const HELP_ARTICLES: HelpArticle[] = [
     title: 'What is TierraTrace?',
     intro:
       'TierraTrace, by Rebellion LLP, is a platform for Digital Product Passports, end-to-end traceability and sustainability intelligence. This article explains what it is for and how its modules fit together.',
-    updated: U,
-    keywords: ['overview', 'platform', 'modules', 'rebellion', 'product passport', 'traceability'],
+    updated: '2026-12-27',
+    keywords: ['overview', 'platform', 'modules', 'rebellion', 'product passport', 'traceability', 'terratrace', 'name'],
     body: [
       { t: 'h2', id: 'purpose', text: 'What TierraTrace is for' },
       {
         t: 'p',
         text: 'TierraTrace connects product information, supply chain records and supporting evidence so that organisations can describe a product’s identity, origin and journey, and share the right parts of that record with the right people.',
+      },
+      {
+        t: 'p',
+        text: 'It is made for manufacturers and exporters, and it is now in testing. Rebellion LLP, a technology company in Tamil Nadu, India, builds it.',
+      },
+      { t: 'h2', id: 'name', text: 'TierraTrace or TerraTrace?' },
+      {
+        t: 'p',
+        text: 'This is TierraTrace, spelled with an “i”, at tierratrace.in. Other projects and companies use the similar name TerraTrace, for example a research tool for land-use mapping. They are not connected with TierraTrace or Rebellion LLP.',
       },
       { t: 'h2', id: 'modules', text: 'The modules' },
       {
@@ -129,7 +138,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       },
       {
         t: 'p',
-        text: 'For the full picture, with links to the official texts, read [Digital Product Passports: where EU policy stands in 2026](/insights/digital-product-passports/eu-digital-product-passport-policy-2026).',
+        text: 'For the full picture, with links to the official texts, read [Digital Product Passports: where EU policy stands in 2026](/insights/digital-product-passports/eu-digital-product-passport-policy-2026). If you export, see [who registers a passport when the factory is outside the EU](/insights/digital-product-passports/eu-passport-registry-manufacturers-outside-eu), or go straight to [batteries](/industries/batteries) or [textiles](/industries/textiles).',
       },
       {
         t: 'note',
@@ -197,7 +206,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         t: 'p',
         text: 'When materials with a claimed characteristic (for example, organic or recycled) are mixed with others, a chain-of-custody model defines how the claim carries through. ISO 22095:2020 sets out the terminology; ISO 22095-2 (mass balance) and ISO 22095-3 (book and claim) were published in 2026.',
       },
-      { t: 'p', text: 'Read more in [Designing lot-level traceability across multi-tier supply chains](/insights/supply-chain-traceability/designing-lot-level-traceability).' },
+      { t: 'p', text: 'Read more in [Designing lot-level traceability across multi-tier supply chains](/insights/supply-chain-traceability/designing-lot-level-traceability), or see which records matter for [coffee](/industries/coffee) and [textiles](/industries/textiles).' },
     ],
     related: ['preparing-supply-chain-data', 'evidence-and-integrity'],
   },

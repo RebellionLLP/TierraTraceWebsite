@@ -1,26 +1,33 @@
 # TierraTrace website
 
-React 19 + Vite + Tailwind 4 marketing site with hash routing (`/#/...`). Every route except Home loads lazily.
+React 19 + Vite + Tailwind 4 marketing site. Every page has its own address and its own complete HTML, written at build time. Every route except Home loads its code lazily.
 
 - **Develop:** `npm install` then `npm run dev`, open the printed URL. (`/api/support` is a Vercel function; use `vercel dev` to test the forms.)
-- **Checks:** `npm run lint` (ESLint: TypeScript and React hooks rules) · `npm run check` (dead internal links, missing `?s=` section targets, industry-list drift) · `npm run build` (type-checks, then outputs `dist/`). The same three run in CI (`.github/workflows/ci.yml`).
+- **Checks:** `npm run lint` (ESLint: TypeScript and React hooks rules) · `npm run check` (dead internal links, missing `?s=` section targets, industry-list drift) · `npm run build` (type-checks, builds the site, then writes the HTML for each page and fails on dead links, repeated titles or a wrong number of H1s). The same three run in CI (`.github/workflows/ci.yml`).
 - **Quick look without a server:** `npm run build:preview` writes one self-contained `preview/index.html`. It is a committed build artifact, so rebuild it before sharing; it goes stale as the source changes.
-- **Static files:** `public/` holds the favicon set, `robots.txt` and the default share image (`og-image.png`). There is no sitemap yet: crawlers treat every `/#/...` URL as the home page, so one needs clean URLs first.
+- **Static files:** `public/` holds the favicon set, `robots.txt` and the default share image (`og-image.png`).
+
+## How pages reach search engines
+- `src/entry-server.tsx` lists every public page in `PAGES`. **Add a new page there as well as in `src/App.tsx`**, or it gets no HTML and is left out of the sitemap.
+- `scripts/prerender.mjs` writes `dist/<page>.html`, `dist/404.html` and `dist/sitemap.xml`. Titles and descriptions come from each page's `usePageMeta` call. Pages with `noindex` are left out of the sitemap.
+- `vercel.json` serves `/contact` from `contact.html` and holds the redirects for old addresses.
+- Addresses used to start with `#/`. A small script at the top of `index.html` sends those to the new address. Keep it: printed QR codes use the old form.
 
 ## Routes
 | Page | Route | Folder | Notes |
 |---|---|---|---|
-| Home | `#/` | `src/pages/home` | |
-| Contact + pilot | `#/contact` | `src/pages/contact`, `src/pages/home/PilotContact.tsx` | `?s=pilot` / `?s=contact` jump to a section |
-| Studio | `#/platform/studio` | `src/pages/platform/studio` | In the header menu |
-| Passport | `#/platform/passport` | `src/pages/platform/passport` | In the header menu; demo QR points at `DPP_DEMO_URL` |
-| Trace | `#/platform/trace` | `src/pages/platform/trace` | In the header menu |
-| Carbon, Verify, Insights (product), Connect | `#/platform/{carbon,verify,insights,connect}` | `src/pages/platform/*` | Built but **not** in the header or footer; reached from "works with the rest of the platform" |
-| Insights (research hub) | `#/insights`, `#/insights/:category`, `#/insights/:category/:article` | `src/pages/insights`, content in `src/data/insights` | Cited articles and regulation tracker |
-| Support, Help, Docs | `#/support`, `#/help[/:slug]`, `#/docs[/:slug]` | `src/pages/support`, content in `src/data/support` | |
-| Privacy, Terms | `#/privacy`, `#/terms` | `src/pages/support/LegalPage.tsx` | Drafts pending legal review |
-| Image credits | `#/credits` | `src/pages/CreditsPage.tsx` | Fed by `PHOTO_CREDITS` in `src/data/siteContent.ts` |
-| Newsroom | `#/newsroom` | `src/pages/NewsroomPage.tsx` | "Coming soon" placeholder, `noindex` |
+| Home | `/` | `src/pages/home` | |
+| Contact + pilot | `/contact` | `src/pages/contact`, `src/pages/home/PilotContact.tsx` | `?s=pilot` / `?s=contact` jump to a section |
+| Studio | `/platform/studio` | `src/pages/platform/studio` | In the header menu |
+| Passport | `/platform/passport` | `src/pages/platform/passport` | In the header menu; demo QR points at `DPP_DEMO_URL` |
+| Trace | `/platform/trace` | `src/pages/platform/trace` | In the header menu |
+| Carbon, Verify, Insights (product), Connect | `/platform/{carbon,verify,insights,connect}` | `src/pages/platform/*` | Built but **not** in the header or footer; reached from "works with the rest of the platform" |
+| Industries | `/industries/{textiles,coffee,batteries}` | `src/pages/industries`, content in `src/data/industryPages.ts` | Linked from the home carousel and the footer. Recheck the linked EU pages before changing a date |
+| Insights (research hub) | `/insights`, `/insights/:category`, `/insights/:category/:article` | `src/pages/insights`, content in `src/data/insights` | Cited articles and regulation tracker |
+| Support, Help, Docs | `/support`, `/help[/:slug]`, `/docs[/:slug]` | `src/pages/support`, content in `src/data/support` | |
+| Privacy, Terms | `/privacy`, `/terms` | `src/pages/support/LegalPage.tsx` | Drafts pending legal review, `noindex` until approved |
+| Image credits | `/credits` | `src/pages/CreditsPage.tsx` | Fed by `PHOTO_CREDITS` in `src/data/siteContent.ts` |
+| Newsroom | `/newsroom` | `src/pages/NewsroomPage.tsx` | "Coming soon" placeholder, `noindex` |
 | Not found | any other path | `src/pages/NotFoundPage.tsx` | `noindex` |
 
 Shared pieces: `src/components/layout` (Nav, Footer, ScrollManager), `src/components/ui.tsx`, `src/components/Closing.tsx`

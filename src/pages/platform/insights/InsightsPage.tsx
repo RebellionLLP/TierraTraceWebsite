@@ -4,6 +4,7 @@ import { CTA, MorePlatform } from '../../../components/Closing';
 import { MetricBoard } from './MetricBoard';
 import { Dashboards } from './Dashboards';
 import { Reports } from './Reports';
+import { RelatedReading } from '../../../components/RelatedReading';
 import { usePageMeta } from '../../../lib/usePageMeta';
 
 const LEAD =
@@ -11,7 +12,7 @@ const LEAD =
 
 // Content follows docs/prd/web-core.md §58–59 and docs/plan/web-insights-build-plan.md.
 export default function InsightsPage() {
-  usePageMeta({ title: 'TierraTrace Insights — Analytics & supply chain intelligence', description: LEAD, path: '/platform/insights' });
+  usePageMeta({ title: 'Traceability Dashboards & Reports | TierraTrace', description: 'Dashboards and reports built on your traceability records, with every metric defined and every chart linked to the records behind it.', path: '/platform/insights' });
   return (
     <>
       <ProductHero
@@ -43,6 +44,7 @@ export default function InsightsPage() {
           { icon: Share2, title: 'Save and share', body: 'Save analyses, share them with your team and export charts, data or a full dashboard PDF.' },
         ]}
       />
+      <RelatedReading page="insights" />
       <MorePlatform current="insights" />
       <CTA />
     </>

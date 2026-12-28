@@ -54,7 +54,7 @@ function ProductVisual() {
       <div className="dp-stage">
         <span className="dp-orbit" aria-hidden />
         <div className="dp-float">
-          <img className="dp-tee" src={t.src} alt={t.alt} width={t.width} height={t.height} fetchPriority="high" />
+          <img className="dp-tee" src={t.src} srcSet={t.srcSet} sizes="(max-width: 767px) 360px, 640px" alt={t.alt} width={t.width} height={t.height} fetchPriority="high" />
           {/* cotton string from the collar to the tag */}
           <svg className="dp-string" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
             <path d="M0 0 C 10 40, 70 70, 100 100" />

@@ -115,7 +115,7 @@ export const DOCS: DocPage[] = [
     description: 'How to begin: scoping, data preparation and a pilot.',
     updated: U,
     body: [
-      { t: 'steps', items: ['Read the [Overview](/docs/overview) and [Concepts and terminology](/docs/concepts-and-terminology).', 'Gather a sample of product and supplier data — see [Data preparation](/docs/data-preparation).', '[Request a briefing or pilot](/contact?s=pilot) describing your products and requirements.', 'During scoping, agree which systems to connect and which modules apply.'] },
+      { t: 'steps', items: ['Read the [Overview](/docs) and [Concepts and terminology](/docs/concepts-and-terminology).', 'Gather a sample of product and supplier data — see [Data preparation](/docs/data-preparation).', '[Request a briefing or pilot](/contact?s=pilot) describing your products and requirements.', 'During scoping, agree which systems to connect and which modules apply.'] },
       { t: 'note', tone: 'info', title: 'No self-service sign-up', text: 'This website does not provide accounts or self-service sign-up. Workspace access is arranged with our team.' },
     ],
   },
@@ -126,7 +126,7 @@ export const DOCS: DocPage[] = [
     section: 'concepts',
     title: 'Digital Product Passports',
     description: 'Passport requirements set by the EU Ecodesign for Sustainable Products Regulation, and the battery passport.',
-    updated: U,
+    updated: '2026-12-27',
     body: [
       { t: 'h2', id: 'espr', text: 'Requirements under the ESPR' },
       {
@@ -146,6 +146,8 @@ export const DOCS: DocPage[] = [
       { t: 'h2', id: 'battery', text: 'Battery passport' },
       { t: 'p', text: 'Under Regulation (EU) 2023/1542, from 18 February 2027, LMT batteries, industrial batteries over 2 kWh and electric-vehicle batteries placed on the market must have a battery passport (Art. 77).' },
       { t: 'p', text: 'Sources and dates: [Digital Product Passports: where EU policy stands in 2026](/insights/digital-product-passports/eu-digital-product-passport-policy-2026).' },
+      { t: 'h2', id: 'registry', text: 'EU registry' },
+      { t: 'p', text: 'Passports are registered in an EU registry that opened on 20 July 2026. Read [who registers a passport when the factory is outside the EU](/insights/digital-product-passports/eu-passport-registry-manufacturers-outside-eu), and what to prepare for [batteries](/industries/batteries) and [textiles](/industries/textiles).' },
     ],
   },
   {
@@ -238,6 +240,7 @@ export const DOCS: DocPage[] = [
       { t: 'p', text: 'ISO 22095:2020 provides harmonised terminology and general requirements for chain-of-custody models. ISO 22095-2 (mass balance) and ISO 22095-3 (book and claim) were published in 2026. ISO states the framework is not, on its own, sufficient to make or verify claims.' },
       { t: 'h2', id: 'minimum', text: 'One step each way' },
       { t: 'p', text: 'Some legal regimes set a minimum of identifying immediate suppliers and customers — Article 18 of Regulation (EC) No 178/2002 does so for food and feed. Multi-tier genealogy builds on that minimum.' },
+      { t: 'p', text: 'Worked examples by industry: [coffee lots](/industries/coffee) and [textile lots](/industries/textiles).' },
     ],
   },
   {
@@ -340,17 +343,17 @@ LOT-YRN-2304,YARN-30S,4200,kg,2026-03-15,Facility A,SUP-CT-7781`,
     section: 'security',
     title: 'Security and data',
     description: 'What we can state about this website, and how to request platform security information.',
-    updated: U,
+    updated: '2026-12-28',
     body: [
       { t: 'h2', id: 'website', text: 'This website' },
       {
         t: 'table',
-        head: ['Topic', 'Current position (checked 21 Oct 2026)'],
+        head: ['Topic', 'Current position (checked 28 Dec 2026)'],
         rows: [
           ['Hosting', 'Served by Vercel over HTTPS, with HTTP Strict Transport Security.'],
           ['Accounts', 'None. The website has no sign-in or customer accounts.'],
-          ['Cookies and storage', 'The website’s own code sets no cookies and uses no browser storage.'],
-          ['Third-party requests', 'None. Fonts and images are served from this website, so loading a page does not contact other companies’ servers.'],
+          ['Cookies and storage', 'The website stores your answer about analytics in your browser. Google Analytics cookies are set only if you accept.'],
+          ['Third-party requests', 'None unless you accept Google Analytics. Fonts and images are served from this website.'],
           ['Forms', 'Contact and support forms send to a server-side function that validates input and emails the request to our team. See the [Privacy Policy](/privacy).'],
         ],
       },

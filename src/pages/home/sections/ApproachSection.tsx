@@ -130,6 +130,10 @@ function IndustryCard({ industry: it, slot, onSelect }: { industry: Industry; sl
     <div className="ap-card" data-slot={slot} aria-hidden={!isActive && !isPreview}>
       <img
         className="ap-img"
+        // Six photos sit side by side here, so each one loads only when the section is near.
+        loading="lazy"
+        srcSet={it.image.srcSet}
+        sizes="(max-width: 767px) 90vw, 1024px"
         src={it.image.src}
         alt={isActive ? it.image.alt : ''}
         style={{ objectPosition: it.focus }}

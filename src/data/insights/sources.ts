@@ -220,12 +220,21 @@ export const SOURCES: Source[] = [
     lastVerified: '2026-12-27',
   },
   {
+    id: 'battery-points',
+    title: 'Digital Batteries Passport: data points by category (guidance, version 5)',
+    publisher: 'European Commission',
+    url: 'https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital%20Batteries%20Passport%20-%20data%20point%20by%20category.pdf',
+    type: 'official-publication',
+    publishedAt: '2026-12-23',
+    lastVerified: '2026-12-28',
+  },
+  {
     id: 'battery-faq',
     title: 'EU Digital Product Passport FAQ for Batteries',
     publisher: 'European Commission',
     url: 'https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en',
     type: 'official-publication',
-    lastVerified: '2026-12-27',
+    lastVerified: '2026-12-28',
   },
   {
     id: 'eudr-apply',

@@ -281,7 +281,7 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
     title: 'EU Battery Passport 2027: Records to Prepare | TierraTrace',
     description:
       'EU battery passports are mandatory from 18 February 2027. See which batteries need one, who must create it, and which records suppliers should prepare.',
-    updated: '2026-12-27',
+    updated: '2026-12-28',
     h1: ['EU battery passports', 'start 18 February 2027.'],
     lead: 'The company that places the finished battery on the EU market must create the passport. It will need data from cell, module and component suppliers. TierraTrace links component lots, test reports and production batches to the battery they belong to.',
     proof: ['Component lots linked to batches', 'Test reports kept with the model', 'Passports opened by QR code'],
@@ -365,7 +365,7 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
       },
       {
         q: 'Where is the official list of data points?',
-        a: 'Annex XIII of the regulation sets the information. The Commission also publishes a table of data points for each battery category.',
+        a: 'Annex XIII of the regulation sets the information. The Commission also publishes a table for each battery category. Version 5, dated 23 December 2026, has 72 numbered items.',
         source: EC_BATTERY,
       },
       {
@@ -374,6 +374,7 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
       },
     ],
     related: [
+      { label: 'Battery passport data points: what suppliers prepare', to: '/insights/digital-product-passports/battery-passport-data-points-suppliers' },
       { label: 'Digital Product Passport software', to: '/platform/passport' },
       { label: 'Who registers a passport when the factory is outside the EU', to: '/insights/digital-product-passports/eu-passport-registry-manufacturers-outside-eu' },
       { label: 'Product carbon footprint', to: '/platform/carbon' },

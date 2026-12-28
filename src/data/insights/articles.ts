@@ -231,6 +231,133 @@ export const ARTICLES: Article[] = [
     ],
   },
 
+  {
+    slug: 'battery-passport-data-points-suppliers',
+    category: 'digital-product-passports',
+    status: 'published',
+    title: 'EU battery passport data points: what suppliers will be asked for',
+    seoTitle: 'Battery Passport Data Points for Suppliers | TierraTrace',
+    excerpt:
+      'The Commission’s December 2026 table lists 72 battery passport items. Which ones start on 18 February 2027, which wait, and what cell, pack and component suppliers should get ready.',
+    summary: [
+      'The Commission’s guidance, version 5 of 23 December 2026, lists 72 numbered items for electric vehicle, light transport and industrial batteries above 2 kWh.',
+      'Carbon footprint, recycled content and responsible sourcing items stay empty on 18 February 2027.',
+      'Detailed composition, spare parts and dismantling information are needed from the first day, but they are not public.',
+      'Whoever places the finished battery on the EU market creates the passport. Much of the data comes from suppliers.',
+    ],
+    author: AUTHOR,
+    publishedAt: '2026-12-28',
+    lastVerified: '2026-12-28',
+    tags: ['Batteries', 'Digital Product Passports', 'Suppliers', 'Data', 'Exporters'],
+    body: [
+      { t: 'h2', text: 'Who answers for the data' },
+      {
+        t: 'p',
+        text: 'The company that places the finished battery on the EU market is responsible for the passport and for everything in it. It can authorise another company in writing to fill in or update the data, and it stays responsible. A supplier of cells, modules or parts does not register a passport for them.',
+        cite: ['battery', 'battery-faq'],
+      },
+      {
+        t: 'p',
+        text: 'That customer still cannot fill in the table alone. The groups below are our reading of who usually holds each item. Agree the split with your own customer.',
+      },
+      { t: 'h2', text: 'What a cell maker should prepare' },
+      {
+        t: 'list',
+        items: [
+          'The chemistry, chosen from a fixed list or described as “other”.',
+          'Hazardous substances other than mercury, cadmium and lead. The field can stay empty if there are none.',
+          'Critical raw materials above 0.1% by weight.',
+          'The share of renewable content.',
+          'Detailed composition, including the cathode, anode and electrolyte materials. This part is restricted.',
+          'Internal resistance of the cell.',
+        ],
+        cite: ['battery-points'],
+      },
+      {
+        t: 'note',
+        title: 'How detailed is “detailed composition”?',
+        text: 'Two technical documents use different thresholds, 1% and 0.1%. The Commission calls both potentially reasonable, as long as the answer says more than a general chemistry name such as “LFP”. Ask your customer which one they use.',
+        cite: ['battery-faq'],
+      },
+      { t: 'h2', text: 'What a pack maker or design team should prepare' },
+      {
+        t: 'list',
+        items: [
+          'Weight in kilograms, and capacity in ampere-hours.',
+          'Minimum, nominal and maximum voltage.',
+          'Original power capability and power limits.',
+          'Expected lifetime in cycles, with the reference test used. For industrial batteries this applies only where lifetime can be given in cycles.',
+          'The temperature range the battery can withstand when it is not in use.',
+          'Energy efficiency at the start and at half of cycle life. This applies to only some industrial batteries.',
+          'The fire extinguishing agent to use.',
+          'Part numbers, and contact details for spare parts. Restricted.',
+          'Dismantling information: exploded diagrams, the order of steps, fasteners, tools, warnings, and the number and layout of cells. Restricted.',
+        ],
+        cite: ['battery-points'],
+      },
+      { t: 'h2', text: 'Documents behind the passport' },
+      {
+        t: 'p',
+        text: 'The EU declaration of conformity is public and is added as a web link. Results of the test reports that prove compliance are also required, but only notified bodies, national authorities and the Commission can see them.',
+        cite: ['battery-points'],
+      },
+      { t: 'h2', text: 'What stays empty in February 2027' },
+      {
+        t: 'list',
+        items: [
+          'The carbon footprint declaration and label.',
+          'Information on responsible sourcing.',
+          'Recycled cobalt, lithium, nickel and lead.',
+          'Instructions for use, which are on hold while the EU finishes a wider change to the law.',
+        ],
+        cite: ['battery-points'],
+      },
+      {
+        t: 'p',
+        text: 'These items have their own start dates. If a customer asks for them now, ask whether it is for the passport or for their own reporting.',
+        cite: ['battery-faq'],
+      },
+      { t: 'h2', text: 'Data that comes from using the battery' },
+      {
+        t: 'p',
+        text: 'Charging cycles, accidents, operating temperature and state of charge are recorded once the battery is in use, so these fields can be empty on a new battery. Its status, such as “original” or “repurposed”, must be there from the start. So must the performance and durability values.',
+        cite: ['battery-points', 'battery-faq'],
+      },
+      { t: 'h2', text: 'Who can see restricted data' },
+      {
+        t: 'p',
+        text: 'Composition and dismantling data can be seen by authorities, notified bodies and people with a “legitimate interest”. The Commission’s December guidance says a further EU act will explain who that covers. Until it is adopted, do not promise a customer exactly who will be able to read your composition data.',
+        cite: ['battery-points'],
+      },
+      {
+        t: 'note',
+        title: 'Check the version before you rely on it',
+        text: 'The guidance helps with preparation. It says it is not the Commission’s official position, and the regulation comes first. It has already reached version 5, so open the current one before you agree a data format.',
+        cite: ['battery-points', 'battery'],
+      },
+      {
+        t: 'checklist',
+        title: 'Before you answer a customer’s data request',
+        items: [
+          'Ask which battery category and which version of the table they are using.',
+          'Mark each item as yours, theirs or a test laboratory’s.',
+          'Check that every test report names the exact model and test method.',
+          'Agree units, thresholds and file formats in writing.',
+          'Mark which answers are restricted, and who at the customer may see them.',
+          'Link each answer to the cell or component lots it describes.',
+          'Agree who tells whom when a material, supplier or part number changes.',
+        ],
+      },
+    ],
+    perspective:
+      'Most of these answers describe a battery model, but a supplier change affects particular lots. If you cannot say which batteries contain the new cells, you cannot say which passports to correct. TierraTrace links component lots, test reports and production batches to the finished product. Uploading to the EU registry and collecting live data from a battery in use are separate work.',
+    product: { label: 'TierraTrace Passport', to: '/platform/passport' },
+    next: [
+      { label: 'Battery passports: which batteries need one', to: '/industries/batteries' },
+      { label: 'Who registers a passport when the factory is outside the EU', to: '/insights/digital-product-passports/eu-passport-registry-manufacturers-outside-eu' },
+    ],
+  },
+
   /* ---------------------------------------------------------------- Supply Chain Traceability */
   {
     slug: 'eudr-plot-location-file-geojson',

@@ -268,6 +268,7 @@ export const INDUSTRY_PAGES: IndustryPageContent[] = [
     ],
     related: [
       { label: 'Batch and supply chain traceability software', to: '/platform/trace' },
+      { label: 'How to prepare the plot location file (GeoJSON)', to: '/insights/supply-chain-traceability/eudr-plot-location-file-geojson' },
       { label: 'Plot mapping and boundaries with Atlas', to: '/platform/atlas' },
       { label: 'How to design lot-level traceability', to: '/insights/supply-chain-traceability/designing-lot-level-traceability' },
       { label: 'EU supply chain rules: dates and changes', to: '/insights/compliance-readiness/compliance-readiness-in-force-and-upcoming' },

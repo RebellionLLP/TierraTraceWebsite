@@ -237,6 +237,23 @@ export const SOURCES: Source[] = [
     lastVerified: '2026-12-27',
   },
   {
+    id: 'eudr-geojson',
+    title: 'EUDR Information System: GeoJSON file description',
+    publisher: 'European Commission',
+    url: 'https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/geojson-description.html',
+    type: 'official-publication',
+    publishedAt: '2026-08-17',
+    lastVerified: '2026-12-28',
+  },
+  {
+    id: 'eudr-risk',
+    title: 'Implementing Regulation (EU) 2025/1093 listing low-risk and high-risk countries under the EUDR',
+    publisher: 'European Commission · Official Journal of the EU',
+    url: 'https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj',
+    type: 'legislation',
+    lastVerified: '2026-12-27',
+  },
+  {
     id: 'eudr-guide',
     title: 'EU Deforestation Regulation: implementation and timeline',
     publisher: 'European Commission · Green Forum',

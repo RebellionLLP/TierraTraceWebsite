@@ -9,12 +9,13 @@ const POLICY = { title: 'EU passport rules in 2026', text: 'What is in force, an
 const REGISTRY = { title: 'Who registers a passport', text: 'What the EU registry means for a factory outside the EU.', to: '/insights/digital-product-passports/eu-passport-registry-manufacturers-outside-eu' };
 const LOTS = { title: 'Designing lot-level traceability', text: 'Where records break, and how to choose the unit you trace.', to: '/insights/supply-chain-traceability/designing-lot-level-traceability' };
 const DATES = { title: 'EU supply chain rules by date', text: 'Which acts apply now, which come later and what has moved.', to: '/insights/compliance-readiness/compliance-readiness-in-force-and-upcoming' };
+const PLOTS = { title: 'Plot location files for the EUDR', text: 'What the EU system accepts, and the errors to check for first.', to: '/insights/supply-chain-traceability/eudr-plot-location-file-geojson' };
 const EVIDENCE = { title: 'Evidence behind sustainability data', text: 'How to link each reported figure to a record someone can check.', to: '/insights/sustainability-intelligence/evidence-trails-for-sustainability-data' };
 
 const RELATED = {
   passport: [TEXTILES, BATTERIES, REGISTRY],
   trace: [COFFEE, TEXTILES, LOTS],
-  atlas: [COFFEE, LOTS, DATES],
+  atlas: [COFFEE, PLOTS, LOTS],
   studio: [EVIDENCE, DATES, POLICY],
   carbon: [BATTERIES, EVIDENCE, DATES],
   verify: [TEXTILES, POLICY, REGISTRY],

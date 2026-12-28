@@ -45,7 +45,7 @@ export type HeroContent = {
 export const HERO: HeroContent = {
   wordmark: 'TIERRATRACE',
   headline: ['Building Transparent Supply Chains', 'for a Sustainable Future'],
-  body: 'We help businesses trace products, materials and supply chains with trusted data to build a more transparent, resilient and sustainable world.',
+  body: 'TierraTrace is traceability and Digital Product Passport software for manufacturers and exporters. Link lots, batches and documents, then publish a signed passport for each product.',
   cta: { label: 'Explore Our Solutions', to: 'solutions' },
   background: {
     src: landscape,

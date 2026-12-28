@@ -233,6 +233,116 @@ export const ARTICLES: Article[] = [
 
   /* ---------------------------------------------------------------- Supply Chain Traceability */
   {
+    slug: 'eudr-plot-location-file-geojson',
+    category: 'supply-chain-traceability',
+    status: 'published',
+    title: 'EUDR plot location files: a GeoJSON guide for Indian coffee exporters',
+    seoTitle: 'EUDR GeoJSON File Guide for Coffee | TierraTrace',
+    excerpt:
+      'EU buyers need the location of every coffee plot, in a file their system can read. What the Commission’s format asks for, the mistakes that cause errors, and how to check yours before you send it.',
+    summary: [
+      'The EU Information System reads plot locations from a GeoJSON file in the WGS 84 coordinate system, which is what phone GPS uses.',
+      'Longitude comes first, then latitude. Many people write them the other way round.',
+      'A plot of four hectares or less can be one point. Four hectares is about 9.88 acres. A larger plot needs a boundary.',
+      'Open shapes, crossing lines, holes and passwords all cause errors. The files for one statement must fit within 25 MB in total.',
+    ],
+    author: AUTHOR,
+    publishedAt: '2026-12-28',
+    lastVerified: '2026-12-28',
+    tags: ['EUDR', 'Coffee', 'GeoJSON', 'Geolocation', 'Exporters'],
+    body: [
+      { t: 'h2', text: 'Who needs this file' },
+      {
+        t: 'p',
+        text: 'The EU company that first places the coffee on the EU market usually files the due diligence statement. It must collect the location of every plot where the coffee grew. The exporter in India is often the only one who can get that from growers, so the buyer will ask you for it.',
+        cite: ['eudr', 'eudr-guide'],
+      },
+      {
+        t: 'p',
+        text: 'India is listed as low risk. That can remove the risk assessment step for the buyer. It does not remove the duty to collect plot locations.',
+        cite: ['eudr-risk', 'eudr'],
+      },
+      { t: 'h2', text: 'A point or a boundary' },
+      {
+        t: 'p',
+        text: 'The regulation asks for latitude and longitude with at least six decimal digits. One point is enough for a plot of up to four hectares. For coffee, a plot larger than four hectares needs a polygon, which is a line of points around its edge.',
+        cite: ['eudr'],
+      },
+      {
+        t: 'p',
+        text: 'Growers in India often give their land in acres. Four hectares is about 9.88 acres, so a 10-acre plot needs a boundary. Measure the plot, because one estate can contain several plots and each one needs its own location.',
+      },
+      { t: 'h2', text: 'What goes in the file' },
+      {
+        t: 'p',
+        text: 'GeoJSON is a text format for map shapes. Each plot is one entry, with its shape and a few labels. The Commission’s system reads these four labels and ignores any others. Spell them exactly as shown, capital letters included.',
+        cite: ['eudr-geojson'],
+      },
+      {
+        t: 'list',
+        items: [
+          'ProductionPlace: a name for the plot. It is optional, and the Commission recommends it.',
+          'ProducerCountry: the two-letter country code. For India it is IN. A file that lists several producers must have it on every plot.',
+          'ProducerName: the grower’s name. It is optional. Agree with your buyer and the grower before you share it.',
+          'Area: the size in hectares, for plots given as a point. If you leave it out, the system records four hectares.',
+        ],
+        cite: ['eudr-geojson'],
+      },
+      { t: 'h2', text: 'The mistake that moves a farm to the Arctic' },
+      {
+        t: 'p',
+        text: 'GeoJSON puts longitude first. Map apps usually show latitude first. A plot in Kodagu sits near latitude 12.4 and longitude 75.7, so the file must say 75.7 and then 12.4. Swap them and the plot lands in the sea near Svalbard, far north of Norway.',
+        cite: ['eudr-geojson'],
+      },
+      {
+        t: 'p',
+        text: 'The system may not call this an error, because both numbers are valid coordinates. Open the file on a map and look at where the plots are. In India, the first number is always the larger one.',
+      },
+      { t: 'h2', text: 'Errors the Commission lists' },
+      {
+        t: 'list',
+        items: [
+          'The boundary is open. The last point must repeat the first one.',
+          'The lines cross, as in a figure of eight. This happens when someone walks back over their own path.',
+          'The plot has a hole, such as a pond or a house cut out of the middle. Draw it as two shapes that meet.',
+          'The shape is a line. A walked track saved as a line is not a plot.',
+          'Two points become the same once the system cuts them to six decimals.',
+          'The area is written in quotation marks. The system then reads it as zero.',
+          'The file is a PDF or a text file, or it has a password.',
+        ],
+        cite: ['eudr-geojson'],
+      },
+      {
+        t: 'note',
+        title: 'If the file is too large',
+        text: 'The limit is 25 MB for one statement, counting every plot file in it. The Commission suggests using two points for a straight edge instead of one every few metres, and single points for plots under four hectares.',
+        cite: ['eudr-geojson'],
+      },
+      {
+        t: 'checklist',
+        title: 'Check the file before you send it',
+        items: [
+          'Open it on a map. Every plot sits on the right farm.',
+          'Count the plots. The number matches the growers in this export lot.',
+          'Every plot above 9.88 acres has a boundary.',
+          'Coordinates have six decimals, with longitude first.',
+          'ProducerCountry is IN on every plot.',
+          'Areas are in hectares and have no quotation marks.',
+          'Each plot name matches the name in your purchase record.',
+          'Your buyer has opened a test file with two or three plots.',
+        ],
+      },
+    ],
+    perspective:
+      'A correct file is half the answer. Your buyer also has to know that the coffee in this container came from the plots in this file. Curing and blending can break that link, so record which grower lots went into each export lot while the work is happening. TierraTrace keeps those lots, growers and documents connected. It is in testing, and the first trace test on one past order is free.',
+    product: { label: 'TierraTrace Atlas', to: '/platform/atlas' },
+    next: [
+      { label: 'Coffee: what EU buyers ask Indian exporters for', to: '/industries/coffee' },
+      { label: 'Batch and lot traceability software', to: '/platform/trace' },
+    ],
+  },
+
+  {
     slug: 'designing-lot-level-traceability',
     category: 'supply-chain-traceability',
     status: 'published',
@@ -425,7 +535,7 @@ export const ARTICLES: Article[] = [
     excerpt:
       'Between April 2025 and September 2026, four EU acts changed the dates or scope of product and supply-chain rules. A dated view of where each stands, and how to prepare without over-reading proposals.',
     summary: [
-      'Several EU acts are in force but apply later — the Batteries Regulation passport (February 2027), EUDR core obligations (December 2026) and the Forced Labour Regulation (December 2027).',
+      'Three start dates are fixed: EUDR core obligations on 30 December 2026, the battery passport on 18 February 2027 and the Forced Labour Regulation on 14 December 2027.',
       'Dates have moved: the EUDR twice, CSRD waves through “stop-the-clock”, and CSDDD application to 26 July 2029 through Omnibus I.',
       'Scope has narrowed for CSRD and CSDDD; it has not narrowed for the EUDR or the Forced Labour Regulation, which turn on products rather than company size thresholds.',
       'Readiness work that holds across these changes is product and supply-chain evidence: identifiers, origin, transformations and supporting documents.',

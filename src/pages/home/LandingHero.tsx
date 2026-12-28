@@ -22,9 +22,9 @@ export function LandingHero({ content = HERO }: { content?: HeroContent }) {
   return (
     <section id="top" data-hero className="lh scroll-mt-0" aria-labelledby="lh-title" style={style}>
       <div className="lh-frame">
-        <picture>
+        <div className="lh-stage">
           <img
-            className="lh-layer lh-photo"
+            className="lh-photo"
             src={bg.src}
             width={bg.width}
             height={bg.height}
@@ -32,12 +32,12 @@ export function LandingHero({ content = HERO }: { content?: HeroContent }) {
             fetchPriority="high"
             decoding="async"
           />
-        </picture>
-        <BackgroundWordmark text={content.wordmark} />
-        {bg.foreground && (
-          <img className="lh-layer lh-fore" src={bg.foreground} width={bg.width} height={bg.height} alt="" aria-hidden decoding="async" />
-        )}
-        <div className="lh-layer lh-scrim" aria-hidden />
+          <BackgroundWordmark text={content.wordmark} />
+          {bg.foreground && (
+            <img className="lh-fore" src={bg.foreground} width={bg.width} height={bg.height} alt="" aria-hidden decoding="async" />
+          )}
+        </div>
+        <div className="lh-scrim" aria-hidden />
 
         <div className="lh-bottom">
           <div className="lh-copy">
@@ -58,11 +58,14 @@ export function LandingHero({ content = HERO }: { content?: HeroContent }) {
   );
 }
 
-/** Decorative giant wordmark. SVG + textLength makes it span the frame exactly at any width. */
+/**
+ * Decorative giant wordmark. SVG + textLength makes it span its box exactly at any width. The text baseline is
+ * the bottom edge of the viewBox, so the CSS can stand the letters on the hill line by placing that edge.
+ */
 function BackgroundWordmark({ text }: { text: string }) {
   const gid = useId();
   return (
-    <svg className="lh-wordmark lh-fade" viewBox="0 0 1000 182" preserveAspectRatio="xMidYMin meet" aria-hidden focusable="false">
+    <svg className="lh-wordmark lh-fade" viewBox="0 0 1000 176" preserveAspectRatio="xMidYMax meet" aria-hidden focusable="false">
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0.96" />

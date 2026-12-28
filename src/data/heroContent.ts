@@ -28,8 +28,9 @@ export type HeroContent = {
     foreground: string | null;
     /**
      * Crop focus as 0–1 fractions (object-position): `x`/`y` for landscape viewports, `portraitX` for
-     * portrait ones. `horizon` is where the horizon sits in the photo (0–1 of its height); the wordmark's
-     * baseline is pinned to it, so update it when swapping the photo.
+     * portrait ones. `horizon` is the lowest point of the hill ridge in the photo (0–1 of its height): the
+     * wordmark's feet are pinned to it at every window size, and the cut-out hides whatever falls behind
+     * higher parts of the ridge. Update it when swapping the photo.
      */
     focus: { x: number; y: number; portraitX: number };
     horizon: number;
@@ -51,7 +52,7 @@ export const HERO: HeroContent = {
     height: 997,
     foreground,
     focus: { x: 0.5, y: 0.6, portraitX: 0.52 },
-    horizon: 0.456,
+    horizon: 0.467,
     alt: 'Wind turbines and a cooling tower above a green field with solar panels at sunset',
     credit: null,
   },

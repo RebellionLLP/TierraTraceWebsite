@@ -3,9 +3,11 @@
  * Stack inside the frame (bottom → top):
  *   photo → TIERRATRACE wordmark → foreground cut-out → legibility scrim → nav → content
  * The cut-out is the same photo masked to the hills, turbines and cooling tower, so they stand in
- * front of the letters. The wordmark's baseline is pinned to the photo's horizon: with
- * object-fit: cover the rendered photo is max(frame height, frame width / aspect) tall and is cropped
- * by --lh-py, so the horizon's offset from the frame bottom is computable in CSS (see .lh-wordmark).
+ * front of the letters.
+ *
+ * The letters always stand on the hills. Everything in .lh-stage hangs off one line, --lh-line (the hill
+ * line's distance from the top of the frame): the photo is placed so its ridge falls on it, and the
+ * wordmark's baseline sits on it. Layouts may move the line or resize the photo, never the wordmark alone.
  */
 
 .lh {
@@ -15,7 +17,7 @@
   /* Fallbacks; real values come from heroContent via inline style. */
   --lh-px: 0.5;
   --lh-py: 0.6;
-  --lh-hz: 0.456;
+  --lh-hz: 0.467;
   --lh-ar: 1.582;
   --lh-safe-t: env(safe-area-inset-top, 0px);
   --lh-safe-r: env(safe-area-inset-right, 0px);
@@ -43,23 +45,58 @@
   background: #18251d;
 }
 
-/* ---------- image layers ---------- */
+/* ---------- stage: photo, wordmark and cut-out share one coordinate system ---------- */
 
-.lh-layer {
+.lh-stage {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: calc(var(--lh-px) * 100%) calc(var(--lh-py) * 100%);
+  z-index: 0;
+  container-type: size;
+  overflow: hidden;
   pointer-events: none;
   user-select: none;
+}
+
+.lh-photo,
+.lh-wordmark,
+.lh-fore {
+  /* Photo size: covers the frame (2px spare so rounding never leaves a hairline). */
+  --lh-ph: calc(max(100cqh, 100cqw / var(--lh-ar)) + 2px);
+  --lh-pw: calc(var(--lh-ph) * var(--lh-ar));
+  --lh-left: calc((100cqw - var(--lh-pw)) * var(--lh-px));
+  /* Where the letters may start, just under the nav. */
+  --lh-clear: calc(var(--lh-safe-t) + var(--lh-nav-top) + var(--lh-nav-h) + 12px);
+  /* Height of the letters at full width; the viewBox is 1000 × 176. */
+  --lh-full: 91cqw;
+  /* Tallest the letters may get when the line has to move down for them. */
+  --lh-tall: 36cqh;
+  /*
+   * The hill line: where the normal crop puts it, or lower when a short, wide window would leave no room
+   * for the letters between the nav and the hills. Never lower than the photo can reach.
+   */
+  --lh-line: max(
+    (100cqh - var(--lh-ph)) * var(--lh-py) + var(--lh-hz) * var(--lh-ph),
+    min(var(--lh-clear) + min(var(--lh-full) * 0.176, var(--lh-tall)), var(--lh-hz) * var(--lh-ph))
+  );
+  position: absolute;
+}
+
+.lh-photo,
+.lh-fore {
+  top: calc(var(--lh-line) - var(--lh-hz) * var(--lh-ph));
+  left: var(--lh-left);
+  width: var(--lh-pw);
+  max-width: none;
+  height: var(--lh-ph);
 }
 .lh-photo { z-index: 0; }
 .lh-fore { z-index: 2; }
 
 .lh-scrim {
+  position: absolute;
+  inset: 0;
   z-index: 4;
+  pointer-events: none;
   background:
     linear-gradient(to top, rgba(6, 14, 9, 0.5) 0%, rgba(6, 14, 9, 0.26) 24%, rgba(6, 14, 9, 0.06) 42%, transparent 52%),
     radial-gradient(55% 40% at 0% 100%, rgba(6, 14, 9, 0.32), transparent 78%);
@@ -68,18 +105,15 @@
 /* ---------- wordmark ---------- */
 
 .lh-wordmark {
-  position: absolute;
   z-index: 1;
   left: 0;
   right: 0;
   margin-inline: auto;
-  /* ~91% of the width, but capped by height so short, wide windows never push it under the nav. */
-  width: min(91%, 145svh);
-  /* Horizon offset from the frame bottom, minus ~1.2% of the photo so the hills hide the letters' feet. */
-  bottom: calc((1 - var(--lh-py)) * 100% + (var(--lh-py) - var(--lh-hz) - 0.012) * max(100%, 100cqw / var(--lh-ar)));
+  /* As wide as the layout wants, but never so tall that the letters reach the nav. */
+  width: min(var(--lh-full), (var(--lh-line) - var(--lh-clear)) / 0.176);
   height: auto;
+  bottom: calc(100cqh - var(--lh-line));
   overflow: visible;
-  pointer-events: none;
 }
 .lh-wordmark text {
   font-family: 'Anton', 'Be Vietnam Pro', Impact, sans-serif;
@@ -193,38 +227,32 @@
 @media (max-width: 767px) and (orientation: portrait) {
   /*
    * Composition: instead of cover-cropping the photo to the full (very tall) frame, show it at 2.2× the
-   * viewport width with its horizon ~45% down, centred between the turbine and the cooling tower.
+   * viewport width with the hill line 46% down, centred between the turbine and the cooling tower.
    * Above and below, the frame continues in the photo's own sky and grass colours, faded so no edge shows.
-   * The turbine cut-out uses identical geometry, so its blades still cross the wordmark.
    */
-  .lh {
-    --lh-inset-x: 22px;
-    --lh-pw: 220vw;
-    --lh-ph: calc(var(--lh-pw) / var(--lh-ar));
-    --lh-pt: calc(46% - var(--lh-hz) * var(--lh-ph));
-  }
+  .lh { --lh-inset-x: 22px; }
+  /* Hill line at 46%, copy in the 54% below it: on very small screens the frame grows so they never overlap. */
   .lh-frame {
+    display: grid;
+    grid-template-rows: 46fr 54fr;
+    padding-top: 0;
     background: linear-gradient(180deg, #2b6fa3 0%, #3b78a6 18%, #2a3a1a 72%, #1c2611 100%);
   }
   .lh-photo,
+  .lh-wordmark,
   .lh-fore {
-    inset: auto;
-    top: var(--lh-pt);
-    left: calc(50% - var(--lh-px-portrait, 0.52) * var(--lh-pw));
-    width: var(--lh-pw);
-    max-width: none;
-    height: var(--lh-ph);
-    object-fit: fill;
+    --lh-pw: 220cqw;
+    --lh-ph: calc(var(--lh-pw) / var(--lh-ar));
+    --lh-left: calc(50cqw - var(--lh-px) * var(--lh-pw));
+    --lh-full: calc(100cqw - 28px);
+    --lh-line: 46cqh;
+  }
+  .lh-photo,
+  .lh-fore {
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 5%, #000 88%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0, #000 5%, #000 88%, transparent 100%);
   }
-  /* letters sit in the sky across the turbine's upper blades */
-  .lh-wordmark {
-    width: calc(100% - 28px);
-    bottom: auto;
-    top: max(calc(var(--lh-safe-t) + var(--lh-nav-top) + var(--lh-nav-h) + 12px), calc(var(--lh-pt) + 0.02 * var(--lh-ph)));
-  }
-  .lh-bottom { flex-direction: column; align-items: stretch; gap: 18px; padding-bottom: calc(var(--lh-safe-b) + 22px); }
+  .lh-bottom { grid-row: 2; align-self: end; padding-top: 12px; flex-direction: column; align-items: stretch; gap: 18px; padding-bottom: calc(var(--lh-safe-b) + 22px); }
   .lh-title { font-size: clamp(1.85rem, 8.4vw, 2.4rem); }
   .lh-title span { display: inline; }
   .lh-row { gap: 22px; margin-top: 16px; }
@@ -238,8 +266,11 @@
 /* Short landscape (phones on their side, short windows): compact everything, keep copy above the fold. */
 @media (orientation: landscape) and (max-height: 540px) {
   .lh { --lh-nav-top: 10px; --lh-nav-h: 52px; --lh-inset-x: clamp(16px, 5vw, 48px); }
-  .lh-frame { padding-top: calc(var(--lh-safe-t) + 10px + 52px + 12px); }
-  .lh-wordmark { width: min(64%, 150svh); bottom: auto; top: calc(var(--lh-safe-t) + 10px + 52px + 10px); }
+  /* Room for the nav and the letters above the copy; very short windows scroll rather than overlap. */
+  .lh-frame { padding-top: calc(var(--lh-safe-t) + 10px + 52px + 12px + 116px); }
+  .lh-photo,
+  .lh-wordmark,
+  .lh-fore { --lh-tall: 28cqh; }
   .lh-bottom { align-items: flex-end; gap: 20px; padding-bottom: calc(var(--lh-safe-b) + 14px); }
   .lh-title { font-size: clamp(1.3rem, 3.3vw, 1.85rem); }
   .lh-title span { display: block; white-space: normal; }

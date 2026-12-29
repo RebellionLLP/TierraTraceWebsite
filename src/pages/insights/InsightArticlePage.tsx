@@ -72,7 +72,7 @@ function ArticleView({ a }: { a: Article }) {
           <Crumbs
             items={[
               { label: 'Home', to: '/' },
-              { label: 'Insights', to: '/insights' },
+              { label: 'Case Study', to: '/insights' },
               { label: c.name, to: `/insights/${c.id}` },
               { label: a.title },
             ]}
@@ -211,7 +211,7 @@ function ArticleView({ a }: { a: Article }) {
         <section className="ins-sec ins-sec--tint" aria-labelledby="related">
           <div className="ins-shead">
             <p className="ins-kicker">Continue reading</p>
-            <h2 id="related">Related insights</h2>
+            <h2 id="related">Related case studies</h2>
           </div>
           <div className="ins-agrid">
             {related.map((r) => (

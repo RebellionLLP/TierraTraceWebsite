@@ -12,7 +12,7 @@ const LINKS = [
   { label: 'Solutions', to: 'solutions' },
   { label: 'Industries', to: 'industries' },
   { label: 'Compliance', to: 'compliance' },
-  { label: 'Insights', to: 'insights' },
+  { label: 'Case Study', to: 'insights' },
 ];
 /** The solutions behind "Solutions"; each routes to its existing product page. */
 const SOLUTIONS = [

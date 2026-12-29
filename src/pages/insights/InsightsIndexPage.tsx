@@ -10,14 +10,14 @@ const DESCRIPTION =
 
 /** Insights hub: search, category filters, articles, dated developments and the source directory. */
 export default function InsightsIndexPage() {
-  usePageMeta({ title: 'Supply Chain & Product Passport Insights | TierraTrace', description: DESCRIPTION, path: '/insights' });
+  usePageMeta({ title: 'Supply Chain & Product Passport Case Study | TierraTrace', description: DESCRIPTION, path: '/insights' });
   const [filter, setFilter] = useState<CategoryId | 'all'>('all');
   const shown = PUBLISHED.filter((a) => filter === 'all' || a.category === filter);
 
   return (
     <div className="ins">
       <header className="ins-hero">
-        <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'Insights' }]} />
+        <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'Case Study' }]} />
         <h1>
           Supply Chain Intelligence. <span>Backed by Evidence.</span>
         </h1>
@@ -45,7 +45,7 @@ export default function InsightsIndexPage() {
       </section>
 
       <section className="ins-sec ins-sec--tint" aria-labelledby="ins-articles">
-        <SectionHead kicker="Analysis" title="Featured insights" id="ins-articles" />
+        <SectionHead kicker="Analysis" title="Featured case studies" id="ins-articles" />
         <div className="ins-filters" role="group" aria-label="Filter articles by topic">
           <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
             All
@@ -77,7 +77,7 @@ export default function InsightsIndexPage() {
         <SectionHead
           kicker="Sources"
           title="Research and regulatory sources"
-          body="Every source cited in Insights, linked to the original document."
+          body="Every source cited in Case Study, linked to the original document."
           id="ins-sources"
         />
         <SourceDirectory />

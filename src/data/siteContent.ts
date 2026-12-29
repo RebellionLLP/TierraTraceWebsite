@@ -239,7 +239,7 @@ export type Insight = {
 };
 
 export const INSIGHTS = {
-  label: 'Insights',
+  label: 'Case Study',
   headline: 'Building a More Transparent and Sustainable World',
   intro:
     'In today’s rapidly changing world, product traceability and sustainability data are becoming more critical than ever. As industries seek to reduce environmental impact and meet global compliance requirements, digital product passports, end-to-end traceability and trusted product data are at the forefront of change.',
@@ -302,7 +302,7 @@ export const FOOTER = {
     {
       title: 'Resources',
       links: [
-        { label: 'Insights', to: '/insights' },
+        { label: 'Case Study', to: '/insights' },
         { label: 'Help Center', to: '/help' },
         { label: 'Documentation', to: '/docs' },
         { label: 'Support', to: '/support' },

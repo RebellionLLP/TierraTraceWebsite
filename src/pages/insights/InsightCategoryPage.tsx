@@ -27,7 +27,7 @@ export default function InsightCategoryPage({ category: c }: { category: Categor
     <div className="ins">
       <header className="ins-hero ins-hero--cat">
         <div className="ins-hero-copy">
-          <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'Insights', to: '/insights' }, { label: c.name }]} />
+          <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'Case Study', to: '/insights' }, { label: c.name }]} />
           <p className="ins-kicker">{c.name}</p>
           <h1>{c.cardTitle}</h1>
           <p className="ins-lead">{c.description}</p>
@@ -78,7 +78,7 @@ export default function InsightCategoryPage({ category: c }: { category: Categor
 
       <section className="ins-sec ins-next" aria-label="Further reading">
         <Link to="/insights" className="ins-btn">
-          All insights and search <ArrowRight className="h-4 w-4" aria-hidden />
+          All case studies and search <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
         {c.product && (
           <Link to={c.product.to} className="ins-btn ins-btn--ghost">

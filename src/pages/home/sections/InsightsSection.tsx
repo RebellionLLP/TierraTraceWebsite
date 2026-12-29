@@ -22,7 +22,7 @@ export function InsightsSection() {
           </InView>
           <InView className="m-rise" delay={320}>
             <CarouselControls
-              label="Insight cards"
+              label="Case Study cards"
               progress={progress}
               canPrev={canPrev}
               canNext={canNext}
@@ -33,7 +33,7 @@ export function InsightsSection() {
         </div>
       </div>
 
-      <ul ref={track} className="in-track" aria-label="Insights">
+      <ul ref={track} className="in-track" aria-label="Case Study">
         {INSIGHTS.items.map((c, i) => (
           <InView as="li" key={c.title} className="in-card m-img" delay={i * 110}>
             <Link to={c.to} className="in-link" draggable={false}>

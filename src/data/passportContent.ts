@@ -28,7 +28,7 @@ export const DPP_ASSETS = {
 export const DPP_HERO = {
   headline: ['A passport for', 'every product.'] as const,
   accent: ['Proof behind', 'every claim.'] as const,
-  body: 'Create and manage Digital Product Passports with connected product information, materials, origin and lifecycle records — turning transparency into a competitive advantage.',
+  body: 'TierraTrace is Digital Product Passport software made in Tamil Nadu, India, for manufacturers and exporters. Connect materials, origin, batches and certificates, then publish a passport that opens from a QR code.',
   secondary: { label: 'See how it works', to: 'how-it-works' },
   capabilities: ['Product information', 'QR and NFC identifiers', 'Traceability records'],
 };

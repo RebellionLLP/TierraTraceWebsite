@@ -19,7 +19,7 @@ export const TRACE_HERO = {
   eyebrow: 'End-to-end traceability',
   headline: ['Every product.', 'Every journey.'] as const,
   accent: 'Fully traceable.',
-  body: 'Turn your supply chain data into a trusted Digital Product Passport.',
+  body: 'Supply chain traceability software for manufacturers and exporters in India. Follow every lot from supplier to shipment, and back again.',
   cta: { label: 'Explore platform', to: 'solutions' },
   passport: {
     product: 'Cotton Crew Tee',
